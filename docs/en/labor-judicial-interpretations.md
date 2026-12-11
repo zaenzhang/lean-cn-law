@@ -26,7 +26,9 @@ The trade-union interpretation retains its printed references. For an independen
 
 See the [Lean model](../../CnLaw/Semantics/LaborDispute.lean) and [axiom audit](../../CnLaw/AxiomAudit.lean). These narrow conditional rules make no new legislative-defect claim.
 
-Article 8 separates review of an application or determination from a benefits claim. For an agency refusal based on an existing civil suit, the model checks which medical expenses the third party actually paid. [Article 8 model](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+Article 8(1) examines why the department refused to accept an application or recognize an injury. An established suit against the third party or receipt of civil compensation by the employee or a close relative cannot by itself justify either refusal. An assertion disproved by evidence contradicts the record, and an unresolved assertion requires proof. Paragraph 2 concerns an injury already recognized and a benefits action brought against the agency by the employee or a close relative. If either the absence of a suit against the third party or the absence of civil compensation is established, the court supports the request. Benefit items and amounts still require assessment.
+
+Paragraph 3 addresses a refusal based on an alleged suit against the third party. When the suit is established, the exception covers only medical costs actually paid by the third party. A disproved suit, an unverified suit and a genuinely different reason for refusal have distinct outcomes. Payment directly to a hospital by the third party or an insurer acting on its behalf can fall within the exception when matched to the relevant bill. The hospital’s receipt alone does not establish that the employee or relative received civil compensation. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
 
 ## Reproducibility and cross-check
 

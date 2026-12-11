@@ -83,29 +83,53 @@ theorem termInterest_evidence_iff (claim natural : Bool) (term : RateAgreement) 
       claim = true ∧ ((natural = false ∧ term = .unclear) ∨ term = .rateUnresolved) := by
   cases claim <;> cases natural <;> cases term <;> simp [termInterest]
 
+/-- 对已查明的借期内约定，直接核验请求入口采用第25条保护上限。 -/
+theorem termInterest_agreed (natural : Bool) (bps formationLpr : Nat) :
+    termInterest true natural (.agreed bps) formationLpr =
+      .protectedRate (min bps (4 * formationLpr)) := rfl
+
+/-- 借期内约定年利率 6%，合同成立时一年期 LPR 为 3.45%。 -/
+theorem termInterest_agreed_600 (natural : Bool) :
+    termInterest true natural (.agreed 600) 345 = .protectedRate 600 := rfl
+
 /-- 第28条第2款的请求结果。保留利率依据与起算日，便于区分违约责任和借期内利息。 -/
 inductive OverdueDecision where
   | noClaim
   | beforeDefault
+  | waived
   | governedByAgreedOverdueRate
+  | determineOverdueAgreement
   | determineTermAgreement
   | contemporaneousLpr (fromDay bps : Nat)
   | protectedTermRate (fromDay bps : Nat)
   deriving DecidableEq, Repr
 
-/-- 日期为同一日历下的日序数。firstOverdueDay 为依法确定的逾期首日。
-当时的一年期 LPR 和合同成立时的一年期 LPR 均由调用方按各自时点提供。 -/
+/-- 日期为同一日历下的日序数。两项 LPR 分别取逾期首日与合同成立日的值。
+仅借期内免息不等于免除逾期责任；逾期也免息须单独录入。
+借期内付息约定经解释仍不明时，只有确认双方均为自然人才按无借期内利息处理。 -/
 def overdueInterest (claimed : Bool) (term overdue : RateAgreement)
-    (firstOverdueDay asOfDay contemporaneousLprBps formationLprBps : Nat) : OverdueDecision :=
+    (firstOverdueDay asOfDay contemporaneousLprBps formationLprBps : Nat)
+    (bothNaturalPersons : Option Bool := none) : OverdueDecision :=
   if !claimed then .noClaim else
   if asOfDay < firstOverdueDay then .beforeDefault else
+    let statutory := OverdueDecision.contemporaneousLpr firstOverdueDay contemporaneousLprBps
     match overdue with
+    | .agreed 0 => .waived
     | .agreed _ => .governedByAgreedOverdueRate
-    | .absent | .unclear | .rateUnresolved =>
+    | .rateUnresolved => .determineOverdueAgreement
+    | .absent | .unclear =>
       match term with
-      | .absent => .contemporaneousLpr firstOverdueDay contemporaneousLprBps
+      | .absent | .agreed 0 => statutory
       | .agreed bps => .protectedTermRate firstOverdueDay (art25ProtectedRateBps bps formationLprBps)
-      | .unclear | .rateUnresolved => .determineTermAgreement
+      | .unclear => if bothNaturalPersons = some true then statutory else .determineTermAgreement
+      | .rateUnresolved => .determineTermAgreement
+
+/-- 以日期查取一年期 LPR。观察日只用于判断是否已经逾期。 -/
+def overdueInterestAt (claimed : Bool) (term overdue : RateAgreement)
+    (formationDay firstOverdueDay asOfDay : Nat) (oneYearLprOn : Nat → Nat)
+    (bothNaturalPersons : Option Bool := none) : OverdueDecision :=
+  overdueInterest claimed term overdue firstOverdueDay asOfDay
+    (oneYearLprOn firstOverdueDay) (oneYearLprOn formationDay) bothNaturalPersons
 
 theorem overdueInterest_before_default (term overdue : RateAgreement) (start day lpr cap : Nat)
     (h : day < start) :
@@ -120,15 +144,41 @@ theorem overdueInterest_first_day (start lpr formationLpr : Nat) :
     overdueInterest true .absent .absent start start lpr formationLpr = .contemporaneousLpr start lpr := by
   simp [overdueInterest]
 
-/-- 样例：借期内不支持利息与逾期后适用当时 LPR 可以同时成立。 -/
-example : termInterest true true .absent 350 = .unsupported ∧
+/-- 即便报价在逾期后发生变化，双未约定时，起算日和参照报价均取逾期首日。 -/
+theorem overdueInterestAt_after_default (formation start day : Nat) (lprOn : Nat → Nat)
+    (h : start ≤ day) :
+    overdueInterestAt true .absent .absent formation start day lprOn =
+      .contemporaneousLpr start (lprOn start) := by
+  simp [overdueInterestAt, overdueInterest, Nat.not_lt_of_ge h]
+
+/-- 第28条第2款第1项的适用边界，包括仅借期内免息及自然人付息约定不明。 -/
+theorem overdueInterest_statutory_iff (term overdue : RateAgreement) (natural : Option Bool)
+    (start day lpr formationLpr : Nat) (h : start ≤ day) :
+    overdueInterest true term overdue start day lpr formationLpr natural = .contemporaneousLpr start lpr ↔
+      (overdue = .absent ∨ overdue = .unclear) ∧
+      (term = .absent ∨ term = .agreed 0 ∨ (term = .unclear ∧ natural = some true)) := by
+  rcases term with _ | _ | _ | (_ | termBps) <;>
+    rcases overdue with _ | _ | _ | (_ | overdueBps) <;>
+    simp [overdueInterest, Nat.not_lt_of_ge h]
+
+/-- 交叉样例涵盖借期内、逾期、待查明及明示免除逾期利息等请求。 -/
+theorem overdueInterest_agreement_regressions :
+    let lprOn : Nat → Nat := fun | 21 => 300 | 22 => 310 | _ => 350
+    termInterest true true .absent 350 = .unsupported ∧
     termInterest true true .unclear 350 = .unsupported ∧
     termInterest true true .rateUnresolved 350 = .determineFromEvidence ∧
     overdueInterest true .absent .absent 21 21 300 350 = .contemporaneousLpr 21 300 ∧
     overdueInterest true (.agreed 600) .absent 21 21 300 350 = .protectedTermRate 21 600 ∧
-    overdueInterest true (.agreed 1800) .unclear 21 22 310 345 = .protectedTermRate 21 1380 ∧
-    overdueInterest true .unclear .absent 21 22 310 345 = .determineTermAgreement ∧
-    overdueInterest true .absent (.agreed 400) 21 22 310 345 = .governedByAgreedOverdueRate := by
+    overdueInterest true (.agreed 1800) .unclear 21 22 300 345 = .protectedTermRate 21 1380 ∧
+    overdueInterestAt true .absent .absent 1 21 22 lprOn = .contemporaneousLpr 21 300 ∧
+    overdueInterestAt true .unclear .absent 1 21 22 lprOn = .determineTermAgreement ∧
+    overdueInterestAt true .unclear .absent 1 21 22 lprOn (some false) = .determineTermAgreement ∧
+    overdueInterestAt true .unclear .absent 1 21 22 lprOn (some true) = .contemporaneousLpr 21 300 ∧
+    overdueInterestAt true .rateUnresolved .absent 1 21 22 lprOn (some true) = .determineTermAgreement ∧
+    overdueInterestAt true (.agreed 600) .rateUnresolved 1 21 22 lprOn = .determineOverdueAgreement ∧
+    overdueInterestAt true (.agreed 0) .absent 1 21 22 lprOn = .contemporaneousLpr 21 300 ∧
+    overdueInterestAt true (.agreed 0) (.agreed 0) 1 21 22 lprOn = .waived ∧
+    overdueInterestAt true .absent (.agreed 400) 1 21 22 lprOn = .governedByAgreedOverdueRate := by
   decide
 
 /-- [规格刻画] 第25条受保护利率同时不超过约定利率与 4 倍 LPR。 -/

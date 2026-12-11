@@ -376,6 +376,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
 
 -- Third-party work injuries: distinct administrative decisions and payments under Article 8.
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_returns_only_challenged
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_evidence_examples
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.payment_suit_evidence
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.direct_hospital_payment_example
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_suit_ground
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_compensation_ground
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_other_ground
@@ -604,7 +608,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
--- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 24–29
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed_600
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAt_after_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_statutory_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_agreement_regressions
 #print axioms CnLaw.Semantics.PrivateLending.termInterest_evidence_iff
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_no_claim
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_before_default
@@ -943,6 +952,12 @@ import CnLaw
 -- Insurance Law (2015 edition), Article 56(2), (4).
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_increasing_ok
+#print axioms CnLaw.Semantics.DoubleInsurance.regime_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.roster_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.zero_value_with_cover
+#print axioms CnLaw.Semantics.DoubleInsurance.three_equal_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.three_unequal_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.incomplete_pairs_pending
 #print axioms CnLaw.Semantics.DoubleInsurance.invalid_ledger
 #print axioms CnLaw.Semantics.DoubleInsurance.outside_definition
 #print axioms CnLaw.Semantics.DoubleInsurance.equality_excluded

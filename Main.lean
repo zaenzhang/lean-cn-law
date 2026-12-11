@@ -179,6 +179,10 @@ def main : IO Unit := do
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println ""
   IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
+  let .needsCivilEvidence := CnLaw.Semantics.ThirdPartyWorkInjury.reviewRecognitionGround
+      true .priorSuit ⟨none, none⟩
+    | throw (IO.userError "应核实是否已向第三人起诉")
+  IO.println "    - 以已向第三人起诉为由拒绝认定，案卷未载明起诉情况：须核实起诉事实。"
   let reviewMedical := fun paidFen =>
     CnLaw.Semantics.ThirdPartyWorkInjury.reviewPaymentRefusal true true
       ⟨some true, none⟩ (.medical 1_000_000 (some paidFen))
@@ -261,12 +265,15 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
-  IO.println "[13] 专题九：民间借贷司法解释（第25–27、29条）利率上限、砍头息与复利双约束核验"
+  IO.println "[13] 专题九：民间借贷司法解释（第24–29条）借期与逾期利息、本金及利率上限"
   let plLpr := 345
   let plCap := lprCapBps plLpr
   let plPrincipal := 10_000_000
   let plComp := compoundAmountNum plPrincipal plCap 2
   let plSimp := simpleCapAmountNum plPrincipal plCap 2
+  let .contemporaneousLpr fromDay rate := overdueInterest true (.agreed 0) .absent 21 30 300 plLpr
+    | throw (IO.userError "应核对仅免借期利息时的逾期起算日与利率")
+  IO.println s!"    - 仅免借期利息，未约定逾期利率，出借人已主张逾期违约责任。第30日核算，自第{fromDay}日起按 {rate} bps。"
   IO.println s!"    - 第25条 4倍LPR上限（1年期LPR=3.45%）: {plCap} bps (13.80%)"
   IO.println s!"    - 第26条砍头息本金还原（借据10万元预扣1万元）: 实付本金 = {repr (art26ActualPrincipalFen 10_000_000 1_000_000)} 分"
   IO.println s!"    - 第27条复利双约束（本金10万元、满额13.80%复利2期）: 第1款复利分子 = {plComp}, 第2款单利封顶分子 = {plSimp}, 最终支持 = {art27SupportedAmountNum plPrincipal plCap plLpr 2}（差额 1,904.40 元依法不予支持）"
@@ -340,8 +347,9 @@ def main : IO Unit := do
   let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, 1, 1⟩
   let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
     ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000⟩
-  IO.println "《保险法》第56条第2、4款：保险价值100万元，保额80万元和40万元，应赔60万元"
-  match CnLaw.Semantics.DoubleInsurance.settle (some insured) (some 60_000_000) .statutoryDefault with
+  IO.println "《保险法》第56条第2、4款：普通财产保险，已核全同一风险保单，保险价值100万元，保额80万元和40万元，应赔60万元"
+  match CnLaw.Semantics.DoubleInsurance.settle .ordinaryProperty .complete
+      (some insured) (some 60_000_000) .statutoryDefault with
   | .statutory shares =>
     for (insurer, num) in shares.numerators do
       IO.println s!"    - 保险人 {insurer} 承担 {formatExactFen num shares.denominator}"
