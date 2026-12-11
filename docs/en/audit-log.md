@@ -180,3 +180,21 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 ## Enterprise bankruptcy · joint verification of two SPC interpretations
 
 [Community review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) and [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21) led to pinning all 48 articles of Interpretation II as amended in 2020 and the 16 articles on cases pending when the 2006 Act took effect. Article 24(3) explicitly addresses claims formed by returning abnormal income: the model distinguishes the income categories and checks the Article 113(3) wage reference and the amount eligible as ordinary debt. Transitional Article 15 is restricted to executive wages in the specified pending cases. Article 10 supplies two special avoidance reference dates. The model reuses the original statutory window and checks the chosen date, the supported period and the uncertainty branches. Below-reference returned wages, other ordinary wage arrears and conduct on or after the reference date remain outside these particular proofs. [Provision-to-proof mapping](legal-mapping.md)
+
+## Private lending, double insurance and third-party work injuries · 11 December 2026
+
+This review covers the contributor’s fork. [4717d9f](https://github.com/zaenzhang/lean-cn-law/commit/4717d9f280bbd02298d7156a1b9439f3d3b34dcb) is the initial review baseline. [acc4c05](https://github.com/zaenzhang/lean-cn-law/commit/acc4c05bade67462ea5b0a09c2948541bfad71d2) contains the repaired models and bilingual guidance.
+
+| Provision and initial issue | Cases checked after repair |
+|---|---|
+| Private Lending Interpretation, Arts. 24 and 28. A term-only waiver carried over into default, while an unresolved overdue rate triggered a fallback too soon. | Separate checks cover a term-only waiver, an express overdue waiver, an unclear interest obligation between natural persons after interpretation, and a known obligation with a rate still to be established. A 6% term rate is protected at a 3.45% one-year LPR at formation. When default starts on day 21, assessment on day 30 still gives day 21 as the start. |
+| Insurance Law, Art. 56. Omitting an insurer changed the denominator, and restricting eligibility to exactly two insurers escaped the earlier proofs. | For ordinary property insurance, a complete roster with effective cover of 80, 40 and 60 fen, value of 100 fen and indemnity of 90 fen yields statutory shares of 40, 20 and 30 fen. The first two already establish excess cover. Settlement awaits the full roster. Marine insurance requires separate review under its applicable rules. |
+| Work Injury Administrative Cases Provisions, Art. 8. The earlier review treated a disproved or unverified allegation of a suit as another ground for refusal. | The model distinguishes an established but legally insufficient ground, a disproved allegation, missing evidence and a different ground. If a third party paid RMB 4,000 towards a verified RMB 10,000 medical bill, the remaining RMB 6,000 still requires a benefits assessment. |
+
+Full verification used native Windows Lean 4.36.0. All 78 Python tests passed, 54 corpus files matched their checksums, and the axiom audit covered 898 public theorems across 120 Lean files. The example executable passed. Separate checks covered 71 generated files, 22 bilingual pages, 24 contributor entries and the Z3 boundary witnesses. On Windows, add the pinned release’s `bin` directory to PATH, install the dependencies in `scripts/search-requirements.txt`, and run the suite with native Lean as follows.
+
+```powershell
+python -X utf8 -c "import sys,shlex;sys.path.insert(0,'scripts');import verify;verify.lean_cmd=shlex.split;sys.exit(verify.main())"
+```
+
+Four separate copies each failed to compile after one deliberate change. Rejecting all agreed term rates failed `termInterest_agreed_600`. Requiring exactly two insurers failed `three_equal_awards`. Looking up LPR on the observation day failed `overdueInterestAt_after_default`. Returning a different administrative act failed `recognition_returns_only_challenged`. An independent read-only review checked the sources, models, proof coverage and bilingual guidance. Both Phase I HTML reports match the initial review baseline byte for byte. [Provision-to-proof mapping](legal-mapping.md)
