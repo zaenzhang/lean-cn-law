@@ -131,6 +131,85 @@ def overdueInterestAt (claimed : Bool) (term overdue : RateAgreement)
   overdueInterest claimed term overdue firstOverdueDay asOfDay
     (oneYearLprOn firstOverdueDay) (oneYearLprOn formationDay) bothNaturalPersons
 
+/-- 对原记载中已约定付息、利率待查的借期内条款，另行录入法院就该争点作出的认定。
+尚无裁判认定时传入 `none`，即使当事人已无其他证据可提交。 -/
+inductive TermRateFinding where
+  /-- 法院查明双方约定的利率，已折算为年化基点。 -/
+  | establishedAnnualBps (bps : Nat)
+  /-- 法院经解释认定本案无可执行的借期内利率，依未约定借期内利率处理。 -/
+  | noEnforceableTermRate
+  deriving DecidableEq, Repr
+
+/-- 仅用另录的裁判认定处理借期内利率待查的请求，保留原始约定。 -/
+def termInterestWithFinding (claimed bothNaturalPersons : Bool) (term : RateAgreement)
+    (finding : Option TermRateFinding) (formationLprBps : Nat) : TermInterestDecision :=
+  match termInterest claimed bothNaturalPersons term formationLprBps, term, finding with
+  | .determineFromEvidence, .rateUnresolved, some (.establishedAnnualBps bps) =>
+    .protectedRate (art25ProtectedRateBps bps formationLprBps)
+  | .determineFromEvidence, .rateUnresolved, some .noEnforceableTermRate => .unsupported
+  | decision, _, _ => decision
+
+/-- 仅在第28条逾期请求须查明借期内利率时用该项认定。约定逾期利率及其查明仍优先。 -/
+def overdueInterestAtWithFinding (claimed : Bool) (term overdue : RateAgreement)
+    (finding : Option TermRateFinding) (formationDay firstOverdueDay asOfDay : Nat)
+    (oneYearLprOn : Nat → Nat) (bothNaturalPersons : Option Bool := none) : OverdueDecision :=
+  match overdueInterestAt claimed term overdue formationDay firstOverdueDay asOfDay
+      oneYearLprOn bothNaturalPersons, term, finding with
+  | .determineTermAgreement, .rateUnresolved, some (.establishedAnnualBps bps) =>
+    overdueInterestAt claimed (.agreed bps) overdue formationDay firstOverdueDay asOfDay
+      oneYearLprOn bothNaturalPersons
+  | .determineTermAgreement, .rateUnresolved, some .noEnforceableTermRate =>
+    .contemporaneousLpr firstOverdueDay (oneYearLprOn firstOverdueDay)
+  | decision, _, _ => decision
+
+/-- 未录入认定时保留两个原入口的结果。其他借期内约定也不受这项利率认定影响。 -/
+theorem termRateFinding_preserves_raw (claim natural : Bool) (term overdue : RateAgreement)
+    (finding : Option TermRateFinding) (formation start day : Nat) (lprOn : Nat → Nat)
+    (parties : Option Bool) (h : finding = none ∨ term ≠ .rateUnresolved) :
+    termInterestWithFinding claim natural term finding (lprOn formation) =
+      termInterest claim natural term (lprOn formation) ∧
+    overdueInterestAtWithFinding claim term overdue finding formation start day lprOn parties =
+      overdueInterestAt claim term overdue formation start day lprOn parties := by
+  constructor
+  · unfold termInterestWithFinding
+    split <;> simp_all
+  · unfold overdueInterestAtWithFinding
+    split <;> simp_all
+
+/-- 已请求借期内利息时，区分仍待查明、查明利率后封顶、本案已认定无可执行利率。 -/
+theorem termInterestWithFinding_unresolved (natural : Bool) (lpr bps : Nat) :
+    termInterestWithFinding true natural .rateUnresolved none lpr = .determineFromEvidence ∧
+    termInterestWithFinding true natural .rateUnresolved (some (.establishedAnnualBps bps)) lpr =
+      .protectedRate (min bps (4 * lpr)) ∧
+    termInterestWithFinding true natural .rateUnresolved (some .noEnforceableTermRate) lpr =
+      .unsupported := ⟨rfl, rfl, rfl⟩
+
+/-- 未确定逾期利率时的四种借期内状态：待查、已认定无可执行利率、查明为零或为正。
+第28条第2款两项分别取逾期首日的 LPR 或受合同成立日上限保护的借期内利率。 -/
+theorem overdueInterestAtWithFinding_unresolved (overdue : RateAgreement) (natural : Option Bool)
+    (formation start day bps : Nat) (lprOn : Nat → Nat)
+    (hday : start ≤ day) (hOverdue : overdue = .absent ∨ overdue = .unclear) :
+    let decision := fun finding =>
+      overdueInterestAtWithFinding true .rateUnresolved overdue finding formation start day lprOn natural
+    decision none = .determineTermAgreement ∧
+    decision (some .noEnforceableTermRate) = .contemporaneousLpr start (lprOn start) ∧
+    decision (some (.establishedAnnualBps 0)) = .contemporaneousLpr start (lprOn start) ∧
+    decision (some (.establishedAnnualBps (bps + 1))) =
+      .protectedTermRate start (min (bps + 1) (4 * lprOn formation)) := by
+  rcases hOverdue with rfl | rfl <;>
+    simp [overdueInterestAtWithFinding, overdueInterestAt, overdueInterest, Nat.not_lt_of_ge hday,
+      art25ProtectedRateBps, lprCapBps]
+
+/-- 无请求、尚未逾期、明示免除或另有逾期约定（含待查逾期标准）均保留原决定。 -/
+theorem overdueInterestAtWithFinding_priority (claim : Bool) (term overdue : RateAgreement)
+    (finding : Option TermRateFinding) (formation start day : Nat) (lprOn : Nat → Nat)
+    (natural : Option Bool)
+    (h : overdueInterestAt claim term overdue formation start day lprOn natural ≠ .determineTermAgreement) :
+    overdueInterestAtWithFinding claim term overdue finding formation start day lprOn natural =
+      overdueInterestAt claim term overdue formation start day lprOn natural := by
+  unfold overdueInterestAtWithFinding
+  cases heq : overdueInterestAt claim term overdue formation start day lprOn natural <;> simp_all
+
 theorem overdueInterest_before_default (term overdue : RateAgreement) (start day lpr cap : Nat)
     (h : day < start) :
     overdueInterest true term overdue start day lpr cap = .beforeDefault := by

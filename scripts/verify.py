@@ -8,7 +8,7 @@ Runs:
 4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
    appears in `CnLaw/AxiomAudit.lean`
 5. Full Lean 4.36.0 build (`lake build`)
-6. Executable audit run (`lake exe cnlaw-audit`)
+6. Executable audit and six-case judgment replay
 7. Kernel axiom audit (`lake env lean CnLaw/AxiomAudit.lean`) asserting no `sorryAx` or errors
 """
 
@@ -196,7 +196,9 @@ def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
 
 
 def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
-    lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
+    lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [
+        ROOT / "CnLaw.lean", ROOT / "Main.lean", ROOT / "scripts" / "replay_judgments.lean"
+    ]
     bad_hits: list[str] = []
     all_public_theorems: list[str] = []
     file_to_theorems: dict[str, set[str]] = {}
@@ -278,6 +280,7 @@ def main() -> int:
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")
     run_cmd(lean_cmd("lake exe cnlaw-audit"))
+    run_cmd(lean_cmd("lake env lean --run scripts/replay_judgments.lean"))
     audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"))
     if "sorryAx" in audit_out:
         raise RuntimeError("Axiom audit detected sorryAx!")

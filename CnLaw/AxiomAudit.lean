@@ -631,6 +631,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
 #print axioms CnLaw.Semantics.PrivateLending.art29_monotone
 #print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
+#print axioms CnLaw.Semantics.PrivateLending.termRateFinding_preserves_raw
+#print axioms CnLaw.Semantics.PrivateLending.termInterestWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_priority
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
@@ -971,3 +975,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DoubleInsurance.definition_boundaries
 #print axioms CnLaw.Semantics.DoubleInsurance.fractional_fen
 #print axioms CnLaw.Semantics.DoubleInsurance.zero_and_ceiling
+#print axioms CnLaw.Semantics.DoubleInsurance.conflicting_interests
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_interest
+#print axioms CnLaw.Semantics.DoubleInsurance.policyholder_invariant
+#print axioms CnLaw.Semantics.DoubleInsurance.interest_settlement_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.single_contract_excluded
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_policy_count
+#print axioms CnLaw.Semantics.DoubleInsurance.coinsurance_contract_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.contract_count_ledger_boundaries
