@@ -3,7 +3,7 @@
 
 本模块依据《最高人民法院关于审理民间借贷案件适用法律若干问题的规定》
 （第二次修正决定于2020年12月23日通过、12月29日公布，法释〔2020〕17号，2021年1月1日施行，逐字语料见
-`corpus/private_lending_interp.md`）第 25、26、27、29 条构建精确整数模型。
+`corpus/private_lending_interp.md`）第 24 至 29 条建模。
 
 ## 建模单位与显式假设
 - 金额统一以**分**（`1 元 = 100 分`）计量，利率统一以**基点**（万分率 `bps`，`1% = 100 bps`，
@@ -26,7 +26,6 @@
 
 ## 未建模事项
 - 2020年8月20日之后新受理的一审案件中，合同成立于该日之前时的分段计息（第31条第2款）；
-- 借期内利息未约定或约定不明（第24条），以及逾期利率未约定或约定不明（第28条第2款）；
 - 第30条借款人提前偿还借款的例外约定；
 - 多期不规则部分清偿的本息冲抵顺序，以及借款合同无效、职业放贷人认定等个案事实裁量。
 -/
@@ -50,6 +49,87 @@ def lprCapBps (lprBps : Nat) : Nat := 4 * lprBps
 -/
 def art25ProtectedRateBps (agreedBps lprBps : Nat) : Nat :=
   min agreedBps (lprCapBps lprBps)
+
+/-- 借期内与逾期分别录入。基点只在利率已经查明时给出。 -/
+inductive RateAgreement where
+  | absent
+  /-- 完成合同解释及补充协议核查后，是否约定付息仍不明确。 -/
+  | unclear
+  /-- 已明确约定付息，但计息单位或具体标准仍须查明。 -/
+  | rateUnresolved
+  | agreed (bps : Nat)
+  deriving DecidableEq, Repr
+
+/-- 出借人的借期内利息请求。需要法院依交易事实确定时保留该结论。 -/
+inductive TermInterestDecision where
+  | noClaim
+  | unsupported
+  | determineFromEvidence
+  | protectedRate (bps : Nat)
+  deriving DecidableEq, Repr
+
+def termInterest (claimed bothNaturalPersons : Bool) (term : RateAgreement)
+    (formationLprBps : Nat) : TermInterestDecision :=
+  if !claimed then .noClaim else
+    match term with
+    | .absent => .unsupported
+    | .unclear => if bothNaturalPersons then .unsupported else .determineFromEvidence
+    | .rateUnresolved => .determineFromEvidence
+    | .agreed bps => .protectedRate (art25ProtectedRateBps bps formationLprBps)
+
+/-- 仅在第24条要求法院结合合同、交易方式与习惯等因素确定利息时转交事实判断。 -/
+theorem termInterest_evidence_iff (claim natural : Bool) (term : RateAgreement) (lpr : Nat) :
+    termInterest claim natural term lpr = .determineFromEvidence ↔
+      claim = true ∧ ((natural = false ∧ term = .unclear) ∨ term = .rateUnresolved) := by
+  cases claim <;> cases natural <;> cases term <;> simp [termInterest]
+
+/-- 第28条第2款的请求结果。保留利率依据与起算日，便于区分违约责任和借期内利息。 -/
+inductive OverdueDecision where
+  | noClaim
+  | beforeDefault
+  | governedByAgreedOverdueRate
+  | determineTermAgreement
+  | contemporaneousLpr (fromDay bps : Nat)
+  | protectedTermRate (fromDay bps : Nat)
+  deriving DecidableEq, Repr
+
+/-- 日期为同一日历下的日序数。firstOverdueDay 为依法确定的逾期首日。
+当时的一年期 LPR 和合同成立时的一年期 LPR 均由调用方按各自时点提供。 -/
+def overdueInterest (claimed : Bool) (term overdue : RateAgreement)
+    (firstOverdueDay asOfDay contemporaneousLprBps formationLprBps : Nat) : OverdueDecision :=
+  if !claimed then .noClaim else
+  if asOfDay < firstOverdueDay then .beforeDefault else
+    match overdue with
+    | .agreed _ => .governedByAgreedOverdueRate
+    | .absent | .unclear | .rateUnresolved =>
+      match term with
+      | .absent => .contemporaneousLpr firstOverdueDay contemporaneousLprBps
+      | .agreed bps => .protectedTermRate firstOverdueDay (art25ProtectedRateBps bps formationLprBps)
+      | .unclear | .rateUnresolved => .determineTermAgreement
+
+theorem overdueInterest_before_default (term overdue : RateAgreement) (start day lpr cap : Nat)
+    (h : day < start) :
+    overdueInterest true term overdue start day lpr cap = .beforeDefault := by
+  simp [overdueInterest, h]
+
+theorem overdueInterest_no_claim (term overdue : RateAgreement) (start day lpr cap : Nat) :
+    overdueInterest false term overdue start day lpr cap = .noClaim := rfl
+
+/-- 借期内和逾期均未约定时，逾期首日即按当时 LPR 处理，不依赖合同成立时的 LPR。 -/
+theorem overdueInterest_first_day (start lpr formationLpr : Nat) :
+    overdueInterest true .absent .absent start start lpr formationLpr = .contemporaneousLpr start lpr := by
+  simp [overdueInterest]
+
+/-- 样例：借期内不支持利息与逾期后适用当时 LPR 可以同时成立。 -/
+example : termInterest true true .absent 350 = .unsupported ∧
+    termInterest true true .unclear 350 = .unsupported ∧
+    termInterest true true .rateUnresolved 350 = .determineFromEvidence ∧
+    overdueInterest true .absent .absent 21 21 300 350 = .contemporaneousLpr 21 300 ∧
+    overdueInterest true (.agreed 600) .absent 21 21 300 350 = .protectedTermRate 21 600 ∧
+    overdueInterest true (.agreed 1800) .unclear 21 22 310 345 = .protectedTermRate 21 1380 ∧
+    overdueInterest true .unclear .absent 21 22 310 345 = .determineTermAgreement ∧
+    overdueInterest true .absent (.agreed 400) 21 22 310 345 = .governedByAgreedOverdueRate := by
+  decide
 
 /-- [规格刻画] 第25条受保护利率同时不超过约定利率与 4 倍 LPR。 -/
 theorem art25_protected_le_bounds (agreedBps lprBps : Nat) :

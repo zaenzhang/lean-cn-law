@@ -309,16 +309,22 @@
 
 ---
 
-## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+## 《民间借贷司法解释》（2020 第二次修正）第 24–29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
 |---|---|---|---|
+| 《民间借贷司法解释》第24条 | 出借人主张借期内利息时，区分未约定、约定不明和已约定。约定不明且双方并非均为自然人的，由法院结合合同、交易方式与习惯等因素确定。 | `RateAgreement`、`termInterest` | `termInterest_evidence_iff` |
 | 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | 规格刻画：`art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
 | 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与卡线 4 倍 LPR 精确交叉相乘超限 | `art26ActualPrincipalFen` | **反空洞锚**：`art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`；规格刻画：`art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
 | 《民间借贷司法解释》第27条第1款、第2款 | 等长周期复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与 `periods ≥ 2` 归纳） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **反空洞锚**：`art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`；规格刻画：`art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| 《民间借贷司法解释》第28条第2款 | 自逾期首日起，借期内利率和逾期利率均未约定的，以当时一年期 LPR 为基准；已约定借期内利率的，沿用受保护的借期内利率。逾期利率约定不明时按本款分流，借期内约定也不明时保留事实判断。 | `overdueInterest` | `overdueInterest_before_default`、`overdueInterest_first_day`、`overdueInterest_no_claim` |
 | 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用（`Option Nat` 可选约定项）并存的 4 倍 LPR 总封顶 | `art29ProtectedTotalBps` | **反空洞锚**：`art26_art29_concrete_anchor`；规格刻画：`art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
 
-显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、借期内利息未约定或约定不明（第24条）、逾期利率未约定或约定不明（第28条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
+认定约定状态时先考虑补充协议。自然人明确约定付息但未写明月利率还是年利率时，法院仍可根据交易习惯等认定利率。见最高人民法院网站[法答网精选答问（第三批）问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html)。
+
+例：借期内未约定利息，出借人仍可自逾期首日主张按当时一年期 LPR 计算的逾期责任。调用方分别提供合同成立时及逾期时适用的 LPR 和已经认定的逾期首日。本规则输出利率依据与起算日，实际金额还取决于本金和计息期间。
+
+显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
 
 ## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/CriminalSentenceMerge.lean`）
 

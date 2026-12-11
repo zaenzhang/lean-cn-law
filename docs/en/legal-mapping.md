@@ -309,16 +309,22 @@ The model computes individual annual claims at rates effective from 2023. Actual
 
 ---
 
-## *Private Lending Judicial Interpretation* (2020 2nd Amendment) Arts. 25–27 & 29 Mapping (`CnLaw/Semantics/PrivateLending.lean`, Stage II v0.2 Increment)
+## *Private Lending Judicial Interpretation* (2020 2nd Amendment) Arts. 24–29 Mapping (`CnLaw/Semantics/PrivateLending.lean`, Stage II v0.2 Increment)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems (Anchors vs. Specifications) |
 |---|---|---|---|
+| *Private Lending Interpretation* Art. 24 | When the lender claims interest during the term, distinguish absent, unclear and agreed terms. Where the terms are unclear and at least one party is not a natural person, the court determines interest from the contract and the circumstances of the transaction. | `RateAgreement`, `termInterest` | `termInterest_evidence_iff` |
 | *Private Lending Interpretation* Art. 25(1) | 4× one-year LPR protection ceiling for agreed loan interest (exact basis-point model) | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | Spec: `art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
 | *Private Lending Interpretation* Art. 26 | Restoring actual disbursed principal under pre-deducted interest (`Option Nat` guard) and exact cross-multiplication breach under 4× LPR | `art26ActualPrincipalFen` | **Anchors**: `art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`; Spec: `art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
 | *Private Lending Interpretation* Art. 27(1)–(2) | Equal-period compounding vs. full-term 4× LPR simple-interest cap on initial principal (exact common-denominator numerators & `periods ≥ 2` induction) | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **Anchors**: `art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`; Spec: `art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| *Private Lending Interpretation* Art. 28(2) | Starting on the first day overdue, use the contemporaneous one-year LPR when neither rate was agreed, or carry forward the protected contractual term rate. An unclear overdue rate enters the same decision tree. An unclear term rate requires a factual determination. | `overdueInterest` | `overdueInterest_before_default`, `overdueInterest_first_day`, `overdueInterest_no_claim` |
 | *Private Lending Interpretation* Art. 29 | Combined 4× LPR cap across optional overdue interest, liquidated damages, and other fees (`Option Nat`) | `art29ProtectedTotalBps` | **Anchor**: `art26_art29_concrete_anchor`; Spec: `art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
 
-Explicit assumptions & not modeled: Art. 27 explicitly assumes equal-length compounding periods with a uniform per-period rate; Art. 29 assumes liquidated damages and other fees are converted to annualized basis points externally. Not modeled: the two interest periods in first-instance cases newly accepted after August 20, 2020 on contracts formed before that date (Art. 31(2)), interest during the loan term where the agreement is silent or unclear (Art. 24), overdue interest where the default rate is unspecified or unclear (Art. 28(2)), prepayment exceptions (Art. 30), multi-period partial-payment appropriation order, and factual adjudications such as contract invalidity or unlicensed professional lending.
+The agreement includes any supplementary agreement. Where two natural persons expressly agreed to pay interest but left the rate period (month or year) unclear, the court may determine the rate from evidence of their dealings. See the [SPC judicial Q&A, third series, question 1](https://www.court.gov.cn/zixun/xiangqing/428772.html).
+
+For example, even where no interest was agreed during the loan term, the lender may claim overdue liability at the contemporaneous one-year LPR from the first day overdue. The caller supplies that day and the applicable LPR at each reference date. The result identifies the rate basis and start date. Computing money due also requires a principal and an accrual period.
+
+Explicit assumptions & not modeled: Art. 27 explicitly assumes equal-length compounding periods with a uniform per-period rate; Art. 29 assumes liquidated damages and other fees are converted to annualized basis points externally. Not modeled: the two interest periods in first-instance cases newly accepted after August 20, 2020 on contracts formed before that date (Art. 31(2)), prepayment exceptions (Art. 30), multi-period partial-payment appropriation order, and factual adjudications such as contract invalidity or unlicensed professional lending.
 
 ## Incremental Topic: PRC Criminal Law Arts. 70–71 Sentence Merging (`CnLaw/Semantics/CriminalSentenceMerge.lean`)
 
