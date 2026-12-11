@@ -198,3 +198,11 @@ python -X utf8 -c "import sys,shlex;sys.path.insert(0,'scripts');import verify;v
 ```
 
 Four separate copies each failed to compile after one deliberate change. Rejecting all agreed term rates failed `termInterest_agreed_600`. Requiring exactly two insurers failed `three_equal_awards`. Looking up LPR on the observation day failed `overdueInterestAt_after_default`. Returning a different administrative act failed `recognition_returns_only_challenged`. An independent read-only review checked the sources, models, proof coverage and bilingual guidance. Both Phase I HTML reports match the initial review baseline byte for byte. [Provision-to-proof mapping](legal-mapping.md)
+
+## Six judgments compared on specific issues (11 December 2026)
+
+In Suzhou (Gansu), the model matched the default date (11 September 2022) and annual rate (3.65%). The court’s 364-day calculation gives RMB 910. In Dehui, the house qualified for double insurance. An independent calculation using the court’s combined policy amounts and losses reproduced the RMB 86,708.03 award.
+
+Shanghai accepted double insurance where the owner and mover separately insured the same ownership interest in equipment. The model requires identical policyholders. In Changle, the note omitted the interest-rate unit. The model awaits evidence. The 2022 judgment denied interest during the loan term and awarded 3.70% after default. The SPC’s 2024 Q&A permits evidence of trading practice to resolve an unclear monthly or annual rate. [Shanghai judgment](https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNaOpu6Y3NMPx1tUxNDe6xSZ3c3hoPTIPdcssz) · [SPC Q&A, question 1](https://www.court.gov.cn/zixun/xiangqing/428772.html)
+
+Zaozhuang checks only the need for evidence to allocate medical payments to individual bills. The court also ordered the agency to assess and pay within 60 days. In Jinchuan, the court set aside the agency’s deduction of civil compensation from disability benefits and ordered reassessment and payment. The model does not review that reason for deduction. Running the existing rules with native Lean 4.36.0 returned `1` for the Shanghai and Changle differences. [Six-case script](https://github.com/zaenzhang/lean-cn-law/blob/44f39406a5c9c79826e29c52cebdaf7d16e8c3d0/scripts/replay_judgments.lean)

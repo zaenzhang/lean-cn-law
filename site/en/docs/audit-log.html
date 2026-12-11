@@ -70,6 +70,7 @@
           <li><a href="#sec-19">Civil Code Article 1121(2) · correction following community review</a></li>
           <li><a href="#sec-20">Enterprise bankruptcy · joint verification of two SPC interpretations</a></li>
           <li><a href="#sec-21">Private lending, double insurance and third-party work injuries · 11 December 2026</a></li>
+          <li><a href="#sec-22">Six judgments compared on specific issues (11 December 2026)</a></li>
       </ul>
     </aside>
 
@@ -150,6 +151,10 @@
 <p>Full verification used native Windows Lean 4.36.0. All 78 Python tests passed, 54 corpus files matched their checksums, and the axiom audit covered 898 public theorems across 120 Lean files. The example executable passed. Separate checks covered 71 generated files, 22 bilingual pages, 24 contributor entries and the Z3 boundary witnesses. On Windows, add the pinned release’s <code>bin</code> directory to PATH, install the dependencies in <code>scripts/search-requirements.txt</code>, and run the suite with native Lean as follows.</p>
 <pre><code>python -X utf8 -c &quot;import sys,shlex;sys.path.insert(0,&#x27;scripts&#x27;);import verify;verify.lean_cmd=shlex.split;sys.exit(verify.main())&quot;</code></pre>
 <p>Four separate copies each failed to compile after one deliberate change. Rejecting all agreed term rates failed <code>termInterest_agreed_600</code>. Requiring exactly two insurers failed <code>three_equal_awards</code>. Looking up LPR on the observation day failed <code>overdueInterestAt_after_default</code>. Returning a different administrative act failed <code>recognition_returns_only_challenged</code>. An independent read-only review checked the sources, models, proof coverage and bilingual guidance. Both Phase I HTML reports match the initial review baseline byte for byte. <a href="../research/phase-1.html#mapping">Provision-to-proof mapping</a></p>
+<h2 id="sec-22">Six judgments compared on specific issues (11 December 2026)</h2>
+<p>In Suzhou (Gansu), the model matched the default date (11 September 2022) and annual rate (3.65%). The court’s 364-day calculation gives RMB 910. In Dehui, the house qualified for double insurance. An independent calculation using the court’s combined policy amounts and losses reproduced the RMB 86,708.03 award.</p>
+<p>Shanghai accepted double insurance where the owner and mover separately insured the same ownership interest in equipment. The model requires identical policyholders. In Changle, the note omitted the interest-rate unit. The model awaits evidence. The 2022 judgment denied interest during the loan term and awarded 3.70% after default. The SPC’s 2024 Q&amp;A permits evidence of trading practice to resolve an unclear monthly or annual rate. <a href="https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNaOpu6Y3NMPx1tUxNDe6xSZ3c3hoPTIPdcssz" target="_blank" rel="noopener">Shanghai judgment</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/428772.html" target="_blank" rel="noopener">SPC Q&amp;A, question 1</a></p>
+<p>Zaozhuang checks only the need for evidence to allocate medical payments to individual bills. The court also ordered the agency to assess and pay within 60 days. In Jinchuan, the court set aside the agency’s deduction of civil compensation from disability benefits and ordered reassessment and payment. The model does not review that reason for deduction. Running the existing rules with native Lean 4.36.0 returned <code>1</code> for the Shanghai and Changle differences. <a href="https://github.com/zaenzhang/lean-cn-law/blob/44f39406a5c9c79826e29c52cebdaf7d16e8c3d0/scripts/replay_judgments.lean" target="_blank" rel="noopener">Six-case script</a></p>
     </article>
   </main>
 

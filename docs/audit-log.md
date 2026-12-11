@@ -199,3 +199,11 @@ python -X utf8 -c "import sys,shlex;sys.path.insert(0,'scripts');import verify;v
 ```
 
 在四份独立副本中分别引入错误，Lean 均拒绝编译。已约定利率一律驳回由 `termInterest_agreed_600` 拦住，限定恰好两家保险人由 `three_equal_awards` 拦住，错取观察日 LPR 由 `overdueInterestAt_after_default` 拦住，返回另一种行政行为由 `recognition_returns_only_challenged` 拦住。一次独立的只读复核核对了法源、模型、证明覆盖和双语表述。第一期中英文 HTML 与初审版本逐字节一致。[条文与证明映射](legal-mapping.md)
+
+## 六件裁判的争点复测（2026 年 12 月 11 日）
+
+肃州案的逾期起算日（2022 年 9 月 11 日）和年利率（3.65%）与模型一致，按裁判采用的 364 天复算为 910 元。德惠案的房屋分项符合重复保险条件，另按判决的多项目保额和损失独立复算，赔款为 86,708.03 元。
+
+上海金融法院认定，业主和搬运商分别投保同一设备的所有权利益仍构成重复保险。模型要求投保人相同。长乐案欠条未写计息单位，模型要求查明利率，2022 年判决未支持借期内利息，按 3.70% 计算逾期利息。最高法 2024 年答问说明，月息或年息不明时可依交易习惯等证据认定利率。[上海终审判决](https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNaOpu6Y3NMPx1tUxNDe6xSZ3c3hoPTIPdcssz) · [最高法答问第 1 问](https://www.court.gov.cn/zixun/xiangqing/428772.html)
+
+枣庄案仅验证已付医疗费分配到各笔账单的情况不明时仍须核证。法院另责令经办机构于 60 日内审核并支付。金川案中，经办机构用民事赔偿款扣减伤残待遇，法院撤销核定表并责令重新核定、支付。该扣减理由超出模型范围。原生 Lean 4.36.0 执行脚本后返回 `1`，对应上海、长乐两处差异。本次复测沿用原有规则。[六案复测脚本](https://github.com/zaenzhang/lean-cn-law/blob/44f39406a5c9c79826e29c52cebdaf7d16e8c3d0/scripts/replay_judgments.lean)
