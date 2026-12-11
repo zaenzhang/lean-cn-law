@@ -26,6 +26,8 @@ The trade-union interpretation retains its printed references. For an independen
 
 See the [Lean model](../../CnLaw/Semantics/LaborDispute.lean) and [axiom audit](../../CnLaw/AxiomAudit.lean). These narrow conditional rules make no new legislative-defect claim.
 
+Article 8 separates review of an application or determination from a benefits claim. For an agency refusal based on an existing civil suit, the model checks which medical expenses the third party actually paid. [Article 8 model](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+
 ## Reproducibility and cross-check
 
 The extractor scopes the official normative wording, excluding news releases, unrelated instruments in omnibus republished texts, web footers and linked cases. It preserves non-whitespace characters and their order. Independent hashes pin the official body in the source specification and the repository file in the corpus manifest. Four available mirrors agree on normalized article wording; the work-injury mirror folds the last article into the preceding article, so the explicitly numbered SPC original controls. The original official reply ends after “二、”, before the page's related-links section.

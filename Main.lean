@@ -179,6 +179,13 @@ def main : IO Unit := do
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println ""
   IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
+  let reviewMedical := fun paidFen =>
+    CnLaw.Semantics.ThirdPartyWorkInjury.reviewPaymentRefusal true true
+      ⟨some true, none⟩ (.medical 1_000_000 (some paidFen))
+  for paidFen in [400_000, 0] do
+    let .medical excepted balance := reviewMedical paidFen
+      | throw (IO.userError "第八条第三款算例应进入医疗费审查")
+    IO.println s!"    - 第三人致工伤并已被起诉，同一笔医疗费1万元。已付医疗费例外 {formatFen excepted}，待按待遇条件核验 {formatFen balance}。"
   IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
   IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
   IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"

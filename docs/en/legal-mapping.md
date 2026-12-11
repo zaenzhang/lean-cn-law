@@ -517,6 +517,18 @@ The structural audit follows the printed headings. Article 497(1)(1) refers to B
 
 Articles 1171 and 1172 cover separate tortious acts causing the same injury. Article 1171 imposes joint and several liability if each act was sufficient to cause the entire injury. Under Article 1172, the actors bear their respective shares if those shares can be determined, and otherwise divide liability equally. `independent_sufficiency_controls` and `separate_acts_fallback` check this boundary. In the equal-share case with three actors, each actor's fraction is one third. The number of actors, joint conduct, causation, individual sufficiency and whether shares can be assessed are factual inputs. [Model and theorems](../../CnLaw/Semantics/MultipleTortfeasors.lean)
 
+## Work injury caused by a third party
+
+Article 8 of SPC Interpretation [2014] No. 9, effective 1 September 2014, concerns an employee injured through a third party and proceedings brought by that employee or a close relative. The functions take the cause of the injury, procedural history and evidence of payment as inputs. [SPC publication](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [Archived text](../../corpus/work_injury_admin_interp.md) · [Model and proofs](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+
+| Paragraph | Question before the court | Consequence |
+|---|---|---|
+| 1 | Did the social insurance administrative department refuse to accept the application, or issue a negative determination, on the ground that the third party had already been sued or civil compensation had been received? | Neither ground sustains either decision. The remaining conditions for recognition require assessment. |
+| 2 | Has the department recognized the injury, and is the employee or close relative suing the administering agency for benefits? | The court supports the request if no civil suit has been filed against the third party **or** civil compensation has yet to be received. This includes compensation received without filing suit and a suit brought before receiving compensation. The amount depends on the applicable benefits rules. |
+| 3 | For a third-party-caused work injury, did the agency refuse benefits because the third party had already been sued? | The court rejects that ground, subject to the exception for medical expenses actually paid by the third party. Other grounds require separate assessment. |
+
+For a ¥10,000 medical bill, a verified ¥4,000 payment by the third party on that bill puts ¥4,000 within the paragraph 3 exception. The remaining ¥6,000 requires a benefits assessment. A judgment confirmed wholly unpaid puts zero within the exception. If actual payment or its allocation to this bill is unknown, or the attributed payment exceeds the bill, the medical amount requires verification. A separate payment for a nonmedical loss supplies no amount for this exception. The proofs cover the fully paid bill, the one-fen boundary and both paragraphs' treatment of a claimant who has sued and received civil compensation.
+
 ## Full text of the Civil Code, including the supplementary provisions
 
 The published ranges are I, 1–204; II, 205–462; III, 463–988; IV, 989–1039; V, 1040–1118; VI, 1119–1163; VII, 1164–1258; and supplementary provisions, 1259–1260. `CnLaw.CivilCode.complete_numbering` joins the eight actual Lean corpora and proves that their 1,260 articles run from 1 in unit steps. [Whole-Code proof](../../CnLaw/CivilCode.lean)

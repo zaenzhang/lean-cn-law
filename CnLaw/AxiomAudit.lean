@@ -374,6 +374,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
+
+-- Third-party work injuries: distinct administrative decisions and payments under Article 8.
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_suit_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_compensation_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_other_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.benefit_claim_iff
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.payment_refusal_outside_iff
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.nonmedical_refusal
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_exception_exact
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_evidence_unresolved
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_zero_and_one_fen
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.proceedings_examples
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_bill_examples
 -- Selected civil judicial interpretation rules
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_invalid_order
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_retrial_before_fact_end

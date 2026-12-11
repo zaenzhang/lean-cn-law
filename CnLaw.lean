@@ -25,6 +25,7 @@ import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
+import CnLaw.Semantics.ThirdPartyWorkInjury
 import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
