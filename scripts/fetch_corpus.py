@@ -532,6 +532,22 @@ SPECS.append(CorpusSpec(
 ))
 
 
+SPECS.append(CorpusSpec(
+    id="insurance_law_2015_article_56", local_file="insurance_law_2015_article_56.md",
+    lawrefbook_path="", china_law_path="法律/保险法",
+    title_zh="中华人民共和国保险法（第五十六条节录）",
+    title_en="Insurance Law of the PRC (Article 56 excerpt)",
+    norm_level="nationalLaw", enacted_date="1995-06-30", amended_date="2015-04-24",
+    effective_date="2015-04-24", expected_start_article=56,
+    official_source=OfficialSource(
+        url="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5211796/content.html",
+        body_selector="class:arc_cont", start_marker="第五十六条",
+        end_marker="重复保险是指投保人对同一保险标的",
+        expected_text_sha256="22e52d056310220ec6e98523eb4effd7c799628f3add1ea7fbb2a6290cfa9aa4",
+    ),
+))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded

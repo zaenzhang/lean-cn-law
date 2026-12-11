@@ -337,4 +337,13 @@ def main : IO Unit := do
   let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
+  let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, 1, 1⟩
+  let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
+    ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000⟩
+  IO.println "《保险法》第56条第2、4款：保险价值100万元，保额80万元和40万元，应赔60万元"
+  match CnLaw.Semantics.DoubleInsurance.settle (some insured) (some 60_000_000) .statutoryDefault with
+  | .statutory shares =>
+    for (insurer, num) in shares.numerators do
+      IO.println s!"    - 保险人 {insurer} 承担 {formatExactFen num shares.denominator}"
+  | outcome => IO.println s!"    - {repr outcome}"
   IO.println "======================================================================"

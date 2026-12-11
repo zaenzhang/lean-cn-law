@@ -939,3 +939,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilCodeSupplement.nine_distinct_repeals
 #print axioms CnLaw.Semantics.CivilCodeSupplement.commencement_boundaries
 #print axioms CnLaw.CivilCode.complete_numbering
+
+-- Insurance Law (2015 edition), Article 56(2), (4).
+#print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok
+#print axioms CnLaw.Generated.insurance_law_2015_article_56_increasing_ok
+#print axioms CnLaw.Semantics.DoubleInsurance.invalid_ledger
+#print axioms CnLaw.Semantics.DoubleInsurance.outside_definition
+#print axioms CnLaw.Semantics.DoubleInsurance.equality_excluded
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_facts
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_indemnity
+#print axioms CnLaw.Semantics.DoubleInsurance.cap_all_terms
+#print axioms CnLaw.Semantics.DoubleInsurance.within_ceiling_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.insurer_share
+#print axioms CnLaw.Semantics.DoubleInsurance.statutory_conserves
+#print axioms CnLaw.Semantics.DoubleInsurance.two_insurer_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.definition_boundaries
+#print axioms CnLaw.Semantics.DoubleInsurance.fractional_fen
+#print axioms CnLaw.Semantics.DoubleInsurance.zero_and_ceiling

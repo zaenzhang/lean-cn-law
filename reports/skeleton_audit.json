@@ -838,15 +838,29 @@
       "open_texture_articles": 0,
       "open_texture_breakdown": {},
       "parenthesis_issues": 0
+    },
+    {
+      "id": "insurance_law_2015_article_56",
+      "title_zh": "中华人民共和国保险法（第五十六条节录）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/保险法",
+      "articles": 1,
+      "paragraphs": 4,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 52,
-    "articles": 3054,
+    "corpora_count": 53,
+    "articles": 3055,
     "unnumbered_sections": 1,
-    "paragraphs": 4656,
+    "paragraphs": 4660,
     "items": 1365,
-    "open_texture_articles": 1089,
+    "open_texture_articles": 1090,
     "open_texture_unnumbered_sections": 1,
     "resolved_refs": 915,
     "in_scope_resolved_refs": 915,

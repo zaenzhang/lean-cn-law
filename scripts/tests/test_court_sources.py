@@ -39,6 +39,17 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_insurance_article_56_excerpt_is_complete_and_pinned(self):
+        from parsers import parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "insurance_law_2015_article_56")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
+        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                         spec.official_source.expected_text_sha256)
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([(a.article_no, len(a.paragraphs)) for a in articles], [(56, 4)])
+
     def test_slice_preserves_text_and_transition_paragraph(self):
         self.assertEqual(extract_official_text(SOURCE, HTML), BODY)
 
