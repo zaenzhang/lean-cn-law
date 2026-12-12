@@ -2,6 +2,9 @@
 import CnLaw.Semantics.Legislation.Procedure
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.ExceptionCases
+import CnLaw.Semantics.NationalSweepDiscoveries
+import CnLaw.Semantics.LaborDispatchRatio
+import CnLaw.Semantics.AdministrativePenaltyLimitation
 
 namespace CnLaw.Search
 open CnLaw.Semantics.Legislation CnLaw.Semantics.IncomeTax
@@ -36,5 +39,31 @@ theorem archived_and_corrected_witness :
     let f : DisasterFacts := ⟨⟨"A", false, 1⟩, ⟨"B", false, 1⟩, true, true, true⟩
     orderCheck CnLaw.Semantics.Succession.diesBeforeLiteral f = .conflict ∧
     orderCheck pairedEarlier f = .noEffect := by decide
+
+open CnLaw.Semantics.NationalSweepDiscoveries CnLaw.Semantics.LaborDispatchRatio
+open CnLaw.Semantics.AdministrativePenaltyLimitation
+
+-- Notice 30 (2023), separate taxation, integer fen
+example : bonusSeparateNetFen 3599999 = 3492000 := by decide
+example : bonusSeparateNetFen 3600000 = 3492000 := by decide
+example : bonusSeparateNetFen 3600001 = 3261001 := by decide
+
+-- Insurance Law (2015), Art. 159, cap only, integer fen
+example : insuranceArt159MaxFineFen 4999999 = 30000000 := by decide
+example : insuranceArt159MaxFineFen 5000000 = 25000000 := by decide
+example : insuranceArt159MaxFineFen 5000001 = 25000005 := by decide
+
+-- Dispatch Art. 4, fixed workforce of 100
+example : assess .ordinary (some ⟨91, 9, 0, 0⟩) = .withinCap ⟨9, 100, by decide⟩ := by decide
+example : assess .ordinary (some ⟨90, 10, 0, 0⟩) = .withinCap ⟨10, 100, by decide⟩ := by decide
+example : assess .ordinary (some ⟨89, 11, 0, 0⟩) = .aboveCap ⟨11, 100, by decide⟩ := by decide
+example : assess .outsideModel none = .outsideModel := by decide
+example : assess .ordinary none = .requiresReview := by decide
+
+-- Administrative Penalty Law Art. 36, model days only
+example : limitationVerdict false false false 0 729 = some true := by decide
+example : limitationVerdict false false false 0 730 = some true := by decide
+example : limitationVerdict false false false 0 731 = some false := by decide
+example : limitationVerdict true false false 0 730 = none := by decide
 
 end CnLaw.Search

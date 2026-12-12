@@ -122,6 +122,9 @@ def certificates():
 import CnLaw.Semantics.Legislation.Procedure
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.ExceptionCases
+import CnLaw.Semantics.NationalSweepDiscoveries
+import CnLaw.Semantics.LaborDispatchRatio
+import CnLaw.Semantics.AdministrativePenaltyLimitation
 
 namespace CnLaw.Search
 open CnLaw.Semantics.Legislation CnLaw.Semantics.IncomeTax
@@ -137,8 +140,50 @@ theorem adjacent_bonus_inversions :
     {conjunction} := by decide
 
 {rule_pair_certificates()}
+{pilot_replay()}
 end CnLaw.Search
 """
+
+
+INSURANCE_URL = "https://www.nfra.gov.cn/cn/view/pages/rulesDetail.html?docId=879931"
+PILOT = ROOT / "scripts/boundary_pilot.json"
+
+
+def fine_cap(gain):
+    return z3.If(gain < 5_000_000, 30_000_000, 5 * gain)
+
+
+def pilot_replay():
+    rows = search_batch(read_rules(PILOT))
+    if [r["input"]["model"] for r in rows] != ["bonus", "insurance", "dispatch", "limitation"] or [
+        r["status"] for r in rows
+    ] != ["counterexample", "counterexample", "boundary", "boundary"]:
+        raise ValueError("expected two inversions and two ordinary transitions")
+    bonus, fine, dispatch, day = [next(iter(r["witness"].values())) for r in rows]
+    lines = ["open CnLaw.Semantics.NationalSweepDiscoveries CnLaw.Semantics.LaborDispatchRatio",
+             "open CnLaw.Semantics.AdministrativePenaltyLimitation", ""]
+    for label, center, formula, lean in [
+        ("Notice 30 (2023), separate taxation", bonus, bonus_net, "bonusSeparateNetFen"),
+        ("Insurance Law (2015), Art. 159, cap only", fine + 1, fine_cap, "insuranceArt159MaxFineFen"),
+    ]:
+        lines.append(f"-- {label}, integer fen")
+        for n in range(center - 1, center + 2):
+            value = z3.simplify(formula(z3.IntVal(n))).as_long()
+            lines.append(f"example : {lean} {n} = {value} := by decide")
+        lines.append("")
+    lines.append("-- Dispatch Art. 4, fixed workforce of 100")
+    for n in range(dispatch - 1, dispatch + 2):
+        tag = "withinCap" if n <= dispatch else "aboveCap"
+        lines.append(f"example : assess .ordinary (some ⟨{100-n}, {n}, 0, 0⟩) = "
+                     f".{tag} ⟨{n}, 100, by decide⟩ := by decide")
+    lines.extend(["example : assess .outsideModel none = .outsideModel := by decide",
+                  "example : assess .ordinary none = .requiresReview := by decide", "",
+                  "-- Administrative Penalty Law Art. 36, model days only"])
+    for n in range(day - 1, day + 2):
+        result = "true" if n <= day else "false"
+        lines.append(f"example : limitationVerdict false false false 0 {n} = some {result} := by decide")
+    lines.append(f"example : limitationVerdict true false false 0 {day} = none := by decide")
+    return "\n".join(lines) + "\n"
 
 
 def bounded_query(rule):
@@ -158,6 +203,27 @@ def bounded_query(rule):
         gross = z3.Int("gross_fen")
         query.add(lo <= gross, gross + 1 <= hi, bonus_net(gross + 1) < bonus_net(gross))
         variables = (gross,)
+    elif rule["model"] == "insurance":
+        expected = (INSURANCE_URL, "fen", "art159_unlicensed_broker")
+        if not 0 <= lo < hi:
+            raise ValueError("need two adjacent nonnegative gains")
+        gain = z3.Int("gain_fen")
+        query.add(lo <= gain, gain + 1 <= hi, fine_cap(gain + 1) < fine_cap(gain))
+        variables = (gain,)
+    elif rule["model"] == "dispatch":
+        expected = ("labor_dispatch_interim_rules:4", "person", "ordinary_total_100")
+        if not 0 <= lo < hi <= 100:
+            raise ValueError("need adjacent counts in a workforce of 100")
+        count = z3.Int("dispatched")
+        query.add(lo <= count, count + 1 <= hi, 10 * count <= 100, 10 * (count + 1) > 100)
+        variables = (count,)
+    elif rule["model"] == "limitation":
+        expected = ("administrative_penalty_law:36", "day", "ordinary_single_act")
+        if not 1 <= lo < hi:
+            raise ValueError("need adjacent days after occurrence")
+        day = z3.Int("elapsed_days")
+        query.add(lo <= day, day + 1 <= hi, day <= 730, day + 1 > 730)
+        variables = (day,)
     elif rule["model"] == "vote":
         expected = (VOTE_EDITION, "person", "contested_two_thirds_attendance")
         if not 1 <= lo <= hi:
@@ -202,10 +268,11 @@ def search_batch(rules):
         except RuntimeError as exc:
             row.update(status="unknown", reason=str(exc))
             continue
+        transition = rule["model"] in ("dispatch", "limitation")
         if model is None:
-            row.update(status="no_counterexample")
+            row.update(status="no_boundary" if transition else "no_counterexample")
         else:
-            row.update(status="counterexample",
+            row.update(status="boundary" if transition else "counterexample",
                        witness={str(v): model.eval(v).as_long() for v in variables})
     return rows
 
@@ -221,6 +288,11 @@ def reject_number(token):
     raise ValueError(f"expected integer JSON numbers, got {token}")
 
 
+def read_rules(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
+                      parse_float=reject_number, parse_constant=reject_number)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -229,8 +301,7 @@ def main():
     args = parser.parse_args()
     if args.batch is not None:
         try:
-            rules = json.loads(args.batch.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
-                               parse_float=reject_number, parse_constant=reject_number)
+            rules = read_rules(args.batch)
             print(json.dumps(search_batch(rules), sort_keys=True, indent=2))
         except (OSError, ValueError) as exc:
             parser.error(str(exc))

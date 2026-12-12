@@ -293,6 +293,12 @@ Run the pilot with `python scripts/search_boundaries.py --batch scripts/tests/fi
 
 Standard output preserves order, zero-based indices and inputs. Results are `counterexample` (candidate), `no_counterexample` (unsatisfiable only within the stated domain and assumptions), `unknown` (incomplete search) or `insufficient` (invalid evidence, conditions or domain). Batch mode writes no Lean files. Candidates still require replay and legal review.
 
+Run `python scripts/search_boundaries.py --batch scripts/boundary_pilot.json` for all four models. Each witness gives the lower adjacent input. Default generation writes results immediately below, at and above each threshold into the existing witness file. Use `--check` to repeat the search and `lake build` for Lean replay. These checks add no legal findings.
+
+- For the separate bonus election above, check net pay at the first bracket ceiling. For [Insurance Law (2015), Art. 159](https://www.nfra.gov.cn/cn/view/pages/rulesDetail.html?docId=879931), check the fine ceiling for unlicensed insurance brokerage at 5,000,000 fen of illegal gains. Actual sanctions are outside scope.
+- For Art. 4 of the Interim Provisions on Labor Dispatch, the pilot fixes the ordinary workforce at 100 at one instant, counting only direct hires and declared dispatches. Check 9, 10 and 11 dispatched workers. For Art. 36 of the Administrative Penalty Law (2021), the pilot assumes one act, no special law and no extension. Days 729, 730 and 731 after occurrence follow the existing common-year approximation and cannot determine calendar deadlines.
+- The latter two return `boundary` / `no_boundary` for ordinary transitions. Combined taxation, licensed brokerage, dispatch exemptions and special statutes fall outside these queries and return `insufficient`. No compliance inference follows.
+
 ## Offline norm candidate checks
 
 Each JSON line is one proposed rule. Run the commands below to inspect the same input and emit its accepted records as Lean. In the fixture, rows 1 and 2 pass, row 3 quotes the adjacent paragraph, and row 4 cites Interpretation I Article 32(1) on its repeal date, 1 September 2025. Each rejection includes its physical line, field and reason. Both modes emit the good records and exit with status 1 when any record is rejected. An empty or wholly accepted batch returns 0.

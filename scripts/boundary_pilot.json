@@ -1,0 +1,42 @@
+[
+  {
+    "model": "bonus",
+    "source": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+    "condition": "separate",
+    "unit": "fen",
+    "domain": [
+      0,
+      14400000
+    ]
+  },
+  {
+    "model": "insurance",
+    "source": "https://www.nfra.gov.cn/cn/view/pages/rulesDetail.html?docId=879931",
+    "condition": "art159_unlicensed_broker",
+    "unit": "fen",
+    "domain": [
+      0,
+      10000000
+    ]
+  },
+  {
+    "model": "dispatch",
+    "source": "labor_dispatch_interim_rules:4",
+    "condition": "ordinary_total_100",
+    "unit": "person",
+    "domain": [
+      0,
+      100
+    ]
+  },
+  {
+    "model": "limitation",
+    "source": "administrative_penalty_law:36",
+    "condition": "ordinary_single_act",
+    "unit": "day",
+    "domain": [
+      1,
+      1825
+    ]
+  }
+]
