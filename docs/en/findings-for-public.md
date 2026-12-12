@@ -1005,6 +1005,25 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+---
+
+## Civil Code Article 912: Notification duty and timeliness after deterioration or damage in storage
+
+[Official Article 912](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html), effective from 1 January 2021, requires the custodian who discovers deterioration or other damage to goods in storage to promptly notify the depositor or warehouse receipt holder. The [model and its 25 public theorems](../../CnLaw/Semantics/CivilCommercial/Contracts/WarehouseDamageNotice.lean) report duty, recipient qualification, and timeliness separately. This is rule verification, with no new defect claim. The [full statutory mapping](legal-mapping.md) and [34 synthetic checks](../../scripts/judgments/warehouse_damage_notice_1583.lean) implement Issue #1583.
+
+| Synthetic facts | Duty | Delivery and timeliness audit |
+|---|---|---|
+| Discovery established; depositor or receipt holder receives notice; temporal evidence and timely finding established | Triggered | Either statutory recipient can satisfy qualification |
+| Discovery established, time unresolved; qualified recipient has received notice | Triggered | Qualification retained; timeliness awaits discovery-time evidence |
+| Verified absence of discovery | Not triggered under this article | Other inspection or custody duties are not assessed |
+| Discovery evidence missing / conflicting | Undetermined / conflict, respectively | Neither is silently treated as no discovery |
+| Only an unrelated third party without authority receives notice | Triggered | Unqualified; cannot replace a statutory recipient |
+| No notice / dispatch established but delivery unverified | Triggered | Not notified / unverified, respectively; no automatic lateness finding |
+| Times established; timeliness evidence missing / assessment pending / findings conflicting | Triggered | Three distinct outcomes retained |
+
+The values 10, 11, and 10000 are merely synthetic positions on a common external timeline. The same positions may yield timely or late according to the externally established case finding; no difference becomes a statutory deadline. Identity, effective attribution of representative receipt, and timeliness are determined externally. `verifiedRepresentative` does not prove authority. Article 913 urgent disposal, Article 917 and other damages are excluded, and no monetary calculation is introduced.
+
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.

@@ -1,4 +1,5 @@
 import CnLaw
+import CnLaw.Semantics.CivilCommercial.Contracts.WarehouseDamageNotice
 
 open CnLaw
 open CnLaw.Generated
@@ -16,6 +17,25 @@ open CnLaw.Semantics.CompanyLaw
 open CnLaw.Semantics.PrivateLending
 open CnLaw.Semantics.PensionBenefitLocation
   (abcClaim resolveBenefit temporaryOnlyExample movedHouseholdExample)
+
+open CnLaw.Semantics.WarehouseDamageNotice in
+private def showWarehouseDamageNotice : IO Unit := do
+  let cases : List (String × Case × Report) := [
+    ("存货人及时收到", sample, ⟨.required, .qualified, .timely⟩),
+    ("仓单持有人及时收到", sample (.direct .warehouseReceiptHolder),
+      ⟨.required, .qualified, .timely⟩),
+    ("发现时点待核", { sample with discovery := .discovered .deterioration .unknown },
+      ⟨.required, .qualified, .discoveryTimeMissing⟩),
+    ("已核定未发现", { sample with discovery := .notDiscovered },
+      ⟨.notTriggered, .qualified, .notAssessed⟩),
+    ("无授权无关第三人", sample .unrelatedWithoutAuthority,
+      ⟨.required, .unqualified, .notAssessed⟩)]
+  IO.println "民法典第912条：入库仓储物变质或损坏的通知；及时性不预设日数"
+  for (label, input, expected) in cases do
+    let result := assess input
+    unless result = expected do
+      throw <| IO.userError s!"第912条演示核验失败：{label}"
+    IO.println s!"    - {label}：{reprStr result}"
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -1565,3 +1585,4 @@ def main : IO Unit := do
   IO.println CnLaw.Semantics.LandAppreciationSuperRate.demoOutput
   IO.println CnLaw.Semantics.StampTaxSchedules.demoOutput
   IO.println "======================================================================"
+  showWarehouseDamageNotice
