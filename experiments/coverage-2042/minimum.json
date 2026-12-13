@@ -1,0 +1,50 @@
+[
+  {
+    "fen": 0,
+    "feasible": false,
+    "minimum": false,
+    "ceiling": 0
+  },
+  {
+    "fen": 1,
+    "feasible": false,
+    "minimum": false,
+    "ceiling": 10
+  },
+  {
+    "fen": 99,
+    "feasible": false,
+    "minimum": false,
+    "ceiling": 990
+  },
+  {
+    "fen": 100,
+    "feasible": true,
+    "minimum": true,
+    "ceiling": 1000
+  },
+  {
+    "fen": 101,
+    "feasible": true,
+    "minimum": false,
+    "ceiling": 1010
+  },
+  {
+    "fen": 4999999,
+    "feasible": true,
+    "minimum": false,
+    "ceiling": 49999990
+  },
+  {
+    "fen": 5000000,
+    "feasible": false,
+    "minimum": false,
+    "ceiling": 50000000
+  },
+  {
+    "fen": 5000001,
+    "feasible": false,
+    "minimum": false,
+    "ceiling": 50000010
+  }
+]

@@ -1,0 +1,312 @@
+[
+  {
+    "case": "control",
+    "expected": "accept",
+    "base": [],
+    "candidate": []
+  },
+  {
+    "case": "drop",
+    "expected": "limit",
+    "base": [],
+    "candidate": []
+  },
+  {
+    "case": "drop+counts",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.articles_scanned must equal 23258 from committed inputs",
+      "summary.paragraphs_scanned must equal 37894 from committed inputs",
+      "summary.numeric_catalog_rows_ingested must equal 6937 from committed inputs",
+      "summary.tension_candidates_screened must equal 2079 from committed inputs",
+      "summary.tension_period_pairs_screened must equal 4 from committed inputs"
+    ]
+  },
+  {
+    "case": "bool",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.tension_period_pairs_screened must equal 4 from committed inputs"
+    ]
+  },
+  {
+    "case": "remove key",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness.base_x_fen for 5ae7d687730c: expected int"
+    ]
+  },
+  {
+    "case": "false as int",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness.base_x_fen for 5ae7d687730c: expected int"
+    ]
+  },
+  {
+    "case": "wrong value",
+    "expected": "limit",
+    "base": [],
+    "candidate": []
+  },
+  {
+    "case": "articles_scanned",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.articles_scanned must equal 23258 from committed inputs"
+    ]
+  },
+  {
+    "case": "paragraphs_scanned",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.paragraphs_scanned must equal 37894 from committed inputs"
+    ]
+  },
+  {
+    "case": "numeric_catalog_rows_ingested",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.numeric_catalog_rows_ingested must equal 6937 from committed inputs"
+    ]
+  },
+  {
+    "case": "tension_candidates_screened",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.tension_candidates_screened must equal 2079 from committed inputs"
+    ]
+  },
+  {
+    "case": "tension_period_pairs_screened",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.tension_period_pairs_screened must equal 4 from committed inputs"
+    ]
+  },
+  {
+    "case": "json:null",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness for 5ae7d687730c: expected a JSON object"
+    ]
+  },
+  {
+    "case": "json:{}",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness.subkind for 5ae7d687730c: expected str",
+      "Invalid z3_witness.base_x_fen for 5ae7d687730c: expected int",
+      "Invalid z3_witness.base_x_yuan for 5ae7d687730c: expected float",
+      "Invalid z3_witness.lighter_or_low_floor_fen for 5ae7d687730c: expected int",
+      "Invalid z3_witness.lighter_or_low_ceil_fen for 5ae7d687730c: expected int",
+      "Invalid z3_witness.heavier_or_high_floor_fen for 5ae7d687730c: expected Fraction",
+      "Invalid z3_witness.heavier_or_high_ceil_fen for 5ae7d687730c: expected Fraction",
+      "Invalid z3_witness.patch_monotone_verified for 5ae7d687730c: expected bool",
+      "Invalid z3_witness.complete_interval_inversion for 5ae7d687730c: expected bool"
+    ]
+  },
+  {
+    "case": "json:[]",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness for 5ae7d687730c: expected a JSON object"
+    ]
+  },
+  {
+    "case": "json:false",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness for 5ae7d687730c: expected a JSON object"
+    ]
+  },
+  {
+    "case": "json:0",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness for 5ae7d687730c: expected a JSON object"
+    ]
+  },
+  {
+    "case": "json:\"x\"",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid z3_witness for 5ae7d687730c: expected a JSON object"
+    ]
+  },
+  {
+    "case": "json:not-json",
+    "expected": "reject",
+    "base": [
+      "Invalid z3_witness JSON for 5ae7d687730c: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "candidate": [
+      "Invalid z3_witness JSON for 5ae7d687730c: Expecting value: line 1 column 1 (char 0)"
+    ]
+  },
+  {
+    "case": "missing:NUMERIC_CATALOG_PATH",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid Z3 sweep input: [Errno 2] No such file or directory: '/tmp/tmp2diyi5kr/source.jsonl'"
+    ]
+  },
+  {
+    "case": "empty:NUMERIC_CATALOG_PATH",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.numeric_catalog_rows_ingested must equal 0 from committed inputs",
+      "summary.numeric_catalog_laws must equal 0 from committed inputs"
+    ]
+  },
+  {
+    "case": "missing:TENSION_CATALOG_PATH",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid Z3 sweep input: [Errno 2] No such file or directory: '/tmp/tmpvvpb2azn/source.jsonl'"
+    ]
+  },
+  {
+    "case": "empty:TENSION_CATALOG_PATH",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "summary.tension_candidates_screened must equal 0 from committed inputs",
+      "summary.tension_period_pairs_screened must equal 0 from committed inputs"
+    ]
+  },
+  {
+    "case": "missing:SEMANTIC_SURVIVED_PATH",
+    "expected": "reject",
+    "base": [],
+    "candidate": [
+      "Invalid Z3 sweep input: [Errno 2] No such file or directory: '/tmp/tmpb03z84wh/source.jsonl'"
+    ]
+  },
+  {
+    "case": "empty:SEMANTIC_SURVIVED_PATH",
+    "expected": "limit",
+    "base": [],
+    "candidate": []
+  },
+  {
+    "case": "real",
+    "expected": "accept",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 2409,
+      "uncovered_paragraphs": 0
+    },
+    "candidate": {
+      "paragraphs": 1800,
+      "predicted_rules": 2409,
+      "uncovered_paragraphs": 0
+    }
+  },
+  {
+    "case": "no predictions",
+    "expected": "accept",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 0,
+      "uncovered_paragraphs": 1800
+    },
+    "candidate": {
+      "paragraphs": 1800,
+      "predicted_rules": 0,
+      "uncovered_paragraphs": 1800
+    }
+  },
+  {
+    "case": "article",
+    "expected": "reject",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 2408,
+      "uncovered_paragraphs": 1
+    },
+    "candidate": "unknown reference article or paragraph at ('cn_03_001', '999999', 1)"
+  },
+  {
+    "case": "insert",
+    "expected": "reject",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 2408,
+      "uncovered_paragraphs": 1
+    },
+    "candidate": "unknown reference article or paragraph at ('cn_03_001', '1221-99999', 1)"
+  },
+  {
+    "case": "para",
+    "expected": "reject",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 2408,
+      "uncovered_paragraphs": 1
+    },
+    "candidate": "unknown reference article or paragraph at ('cn_03_001', '1221', 999999)"
+  },
+  {
+    "case": "supplement",
+    "expected": "reject",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 2409,
+      "uncovered_paragraphs": 0
+    },
+    "candidate": "unknown reference article or paragraph at ('cn_01_001', '61', 999999)"
+  },
+  {
+    "case": "zero",
+    "expected": "reject",
+    "base": "invalid paragraph locator",
+    "candidate": "invalid paragraph locator"
+  },
+  {
+    "case": "wrong source",
+    "expected": "reject",
+    "base": {
+      "paragraphs": 1800,
+      "predicted_rules": 2409,
+      "uncovered_paragraphs": 0
+    },
+    "candidate": "reference source path mismatch at ('cn_03_001', '1221', 1)"
+  },
+  {
+    "case": "edition",
+    "expected": "reject",
+    "base": "edition drift at ('cn_03_001', '1221', 1)",
+    "candidate": "edition drift at ('cn_03_001', '1221', 1)"
+  },
+  {
+    "case": "duplicate",
+    "expected": "reject",
+    "base": "expected 1800 distinct core articles",
+    "candidate": "expected 1800 distinct core articles"
+  },
+  {
+    "case": "bad law",
+    "expected": "reject",
+    "base": "KeyError 'cn_99_999'",
+    "candidate": "unknown reference law at ('cn_99_999', '1221', 1)"
+  }
+]
