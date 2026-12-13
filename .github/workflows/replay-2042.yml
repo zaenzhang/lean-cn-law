@@ -1,0 +1,28 @@
+name: Independent replay 2042
+on:
+  push:
+    branches: [test/evidence-replay-2042]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 8
+          persist-credentials: false
+      - run: python3 -m pip install -r scripts/search-requirements.txt
+      - name: Fetch fixed mirror with history
+        run: |
+          mirror="$RUNNER_TEMP/law"
+          git init -q "$mirror"
+          git -C "$mirror" fetch --no-tags https://github.com/lexifina/china-law.git 8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f
+          git -C "$mirror" checkout -q --detach FETCH_HEAD
+      - run: python3 -B replay_2042.py "$RUNNER_TEMP/law"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: replay-evidence
+          path: evidence.json
