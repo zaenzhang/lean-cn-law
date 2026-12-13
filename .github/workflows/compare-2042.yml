@@ -1,0 +1,27 @@
+name: Coverage evidence 2042
+on:
+  push:
+    branches: [test/coverage-2042-cloud]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r scripts/search-requirements.txt
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake build CnLawNational > "$RUNNER_TEMP/lake.log" || { tail -50 "$RUNNER_TEMP/lake.log"; exit 1; }
+          python3 -B compare_2042.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: coverage-2042
+          path: results-cloud.json
