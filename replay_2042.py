@@ -76,14 +76,20 @@ for x in [99,100,101,0,5000000]:
     vals[i]['z3_witness']=json.dumps(dict(w,base_x_fen=x),sort_keys=True)
     test('x='+str(x),compare(vals),'accept' if x==100 else 'content',offline(vals))
 mut=Counter()
+details=[]
 for j,r in enumerate(fs):
-    mut['drop '+compare(fs[:j]+fs[j+1:])]+=1
+    verdict=compare(fs[:j]+fs[j+1:])
+    mut['drop '+verdict]+=1
+    details.append(dict(id=r["id"],kind=r["kind"],change="delete",verdict=verdict))
     obj=json.loads(r['z3_witness'])
     for k,v in obj.items():
         new=not v if type(v)==bool else v+1 if type(v) in (float,int) else v+'1' if type(v)==str else v+v if isinstance(v,list) else 0
         if new==v:continue
         row=dict(r,z3_witness=json.dumps(dict(obj,**{k:new})))
-        mut['edit '+compare(fs[:j]+[row]+fs[j+1:])]+=1
+        verdict=compare(fs[:j]+[row]+fs[j+1:])
+        mut['edit '+verdict]+=1
+        details.append(dict(id=r["id"],kind=r["kind"],change=k,before=v,after=new,verdict=verdict))
+data['details']=details
 data['mutations']=dict(mut)
 print(mut)
 write()
