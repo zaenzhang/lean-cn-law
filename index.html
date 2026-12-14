@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN" data-review-standalone>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>争点复核 · 本机 Harness 演示 | Lean CN Law</title>
+<style>html{color-scheme:light dark}body{margin:0;background:light-dark(#fff,#171719)}body,button,textarea{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}</style>
+</head><body>
+<div id="review-preview" lang="zh-CN" aria-label="Lean CN Law 劳动合同争点复核">
+<style>
+#review-preview{
+  --paper:light-dark(#fff,#18181b);--ink:light-dark(#18181b,#f2f2f3);--text:light-dark(#323237,#dedee4);
+  --line:light-dark(#e6e6e9,#37373b);--floor:light-dark(#f7f7f8,#1f1f22);--dim:light-dark(#676871,#ababba);
+  --nav:light-dark(#ececef,#323237);--link:light-dark(#305c82,#a6caec);--outline:light-dark(#d5d6db,#53535b);
+  --active:light-dark(#edf3f8,#233645);--warn:light-dark(#89551b,#e0bd85);--focus:light-dark(#416b92,#8bb2d8);
+  --sidebar:clamp(222px,19.5vw,286px);--right:clamp(302px,25.8vw,388px);--x:clamp(22px,2.7vw,46px);
+  color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  text-align:left;overflow-wrap:anywhere;letter-spacing:normal;isolation:isolate;container:review / inline-size;
+}
+#review-preview *{box-sizing:border-box;min-width:0}
+#review-preview [hidden]{display:none!important}
+#review-preview :is(h1,h2,h3,p,blockquote,ul){margin:0;padding:0;letter-spacing:normal;color:inherit}
+#review-preview button,#review-preview textarea{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+#review-preview button,#review-preview summary{cursor:pointer;touch-action:manipulation}
+#review-preview button{display:inline-flex;justify-content:center;align-items:center;text-align:center;gap:7px;min-height:34px;padding:5px 10px;border:1px solid transparent;border-radius:7px;background:transparent;box-shadow:none;font-size:14px;line-height:1.55;white-space:normal}
+#review-preview button:disabled{opacity:.42;cursor:default}
+#review-preview button:hover:not(:disabled){background:var(--nav);color:var(--ink)}
+#review-preview :is(button,textarea,summary,a):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#review-preview button.solid{background:var(--ink);color:var(--paper);font-weight:600;min-height:43px}
+#review-preview button.solid:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 88%,var(--paper));color:var(--paper)}
+#review-preview button.outline{border-color:var(--outline);background:var(--paper)}
+#review-preview a{color:var(--link);text-decoration:none;font-size:13px}
+#review-preview a:hover{text-decoration:underline;text-underline-offset:3px}
+#review-preview h1{font-size:clamp(23px,2cqw,31px);font-weight:680;line-height:1.45;letter-spacing:-.03em;text-wrap:pretty}
+#review-preview h2{font-size:17px;font-weight:650;line-height:1.55}
+#review-preview h3{font-size:15px;font-weight:600;line-height:1.6}
+#review-preview .small{font-size:13px;color:var(--dim);line-height:1.65}
+#review-preview .subtle{font-size:14px;color:var(--dim)}
+#review-preview .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#review-preview .split{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#review-preview .tag{font-size:12px;padding:2px 6px;border-radius:5px;background:var(--nav);color:var(--dim);font-weight:400}
+#review-preview .top{display:flex;align-items:center;min-height:56px;padding:9px 24px;gap:9px;border-bottom:1px solid var(--line);background:var(--paper)}
+#review-preview .brand{font-weight:680;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
+#review-preview .slash{color:var(--outline);padding:0 2px}
+#review-preview .push{margin-inline-start:auto}
+#review-preview .rail-icon{display:inline-block;width:17px;height:15px;border:1.55px solid currentColor;border-radius:3px;position:relative}
+#review-preview .rail-icon:before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1.5px solid currentColor}
+#review-preview .download{font-size:19px;line-height:1;font-family:"Segoe UI Symbol",sans-serif}
+#review-preview .layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr) var(--right);align-items:stretch}
+#review-preview .layout.noleft{grid-template-columns: minmax(0,1fr) var(--right)}
+#review-preview .layout.noleft .left{display:none}
+#review-preview .left{background:var(--floor);border-right:1px solid var(--line);padding:24px 16px}
+#review-preview .leftTop{padding:0 6px 21px}
+#review-preview .meter{height:4px;background:var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+#review-preview .meter span{display:block;height:100%;background:var(--link)}
+#review-preview .law{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--dim);padding:0 6px;margin-bottom:12px}
+#review-preview details{margin:0;padding:0;border:0;background:transparent}
+#review-preview summary{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;list-style:none;padding:9px 5px}
+#review-preview summary::-webkit-details-marker{display:none}
+#review-preview summary:before{content:"";flex:none;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 4px 1px 0;color:var(--dim)}
+#review-preview details[open]>summary:before{transform:rotate(45deg);margin-bottom:4px}
+#review-preview .group{margin:0 0 9px}
+#review-preview .branch{margin-left:7px;border-left:1px solid var(--outline);padding:1px 0 1px 10px;display:grid;gap:4px}
+#review-preview #tree button{justify-content:flex-start;text-align:left;width:100%;color:var(--text);padding:9px 10px;gap:8px;font-size:14px}
+#review-preview #tree button[aria-current="true"]{font-weight:600;color:var(--ink);background:var(--nav)}
+#review-preview .mark{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-width:10px;font-size:13px;color:var(--link)}
+#review-preview .mark.empty{width:7px;min-width:7px;height:7px;border-radius:50%;border:1px solid var(--outline)}
+#review-preview [aria-current="true"] .mark.empty{background:var(--ink);border-color:var(--ink)}
+#review-preview .sheet{width:100%;max-width:920px;margin-inline:auto;padding:21px var(--x) 32px}
+#review-preview .navline{margin-bottom:13px;gap:4px}
+#review-preview .byline{font-size:14px;color:var(--link);font-weight:600}
+#review-preview .steppers{font-size:13px;color:var(--dim);gap:3px;font-variant-numeric:tabular-nums}
+#review-preview .steppers button{font-size:20px;line-height:1;padding:3px 8px;min-width:32px}
+#review-preview .lead{margin-top:11px;font-size:16px;line-height:1.8;color:var(--text)}
+#review-preview .case{margin-top:23px}
+#review-preview .case .split{margin-bottom:10px}
+#review-preview table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:14px;line-height:1.6;letter-spacing:0;color:var(--text);font-variant-numeric:tabular-nums}
+#review-preview :is(th,td){text-align:left;background:transparent;padding:10px 12px;border:0;border-bottom:1px solid var(--line);vertical-align:middle}
+#review-preview th{font-size:13px;font-weight:500;color:var(--dim);background:var(--floor)}
+#review-preview th:first-child{border-radius:7px 0 0 0}
+#review-preview th:last-child{border-radius:0 7px 0 0}
+#review-preview .base-row td{color:var(--link);background:var(--active);font-weight:600}
+#review-preview .base-row td:first-child{box-shadow:inset 3px 0 var(--link)}
+#review-preview .rule{display:flex;align-items:flex-start;gap:8px;color:var(--text);margin-top:12px;font-size:14px;line-height:1.7}
+#review-preview .rule b{font-weight:600;flex:none;color:var(--ink)}
+#review-preview .sources{margin-top:23px}
+#review-preview .lawtabs{gap:4px;margin:10px 0 12px}
+#review-preview .lawtabs button{padding:5px 9px;font-size:13px;background:var(--floor);color:var(--text)}
+#review-preview .lawtabs button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#review-preview .lawtext{display:grid;gap:7px}
+#review-preview .lawtext blockquote{font-size:15px;line-height:1.85;color:var(--text);border-left:2px solid var(--outline);padding:1px 0 1px 15px}
+#review-preview .lawtext p+p{margin-top:6px}
+#review-preview .why{font-size:14px;font-weight:500;color:var(--link)}
+#review-preview .lawtext .refs{padding-left:17px}
+#review-preview .refs{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
+#review-preview .further{border-top:1px solid var(--line);margin-top:20px;padding-top:5px}
+#review-preview .further summary{padding:10px 3px;align-items:baseline}
+#review-preview .further summary span{font-size:13px;color:var(--warn);font-weight:400;margin-left:auto}
+#review-preview .expand{padding:4px 4px 10px 20px;display:grid;gap:10px;font-size:14px;line-height:1.75;color:var(--text)}
+#review-preview .editor{border-left:1px solid var(--line);background:var(--paper);padding:24px clamp(18px,1.8vw,32px) 25px}
+#review-preview .pencil{font-size:18px;font-family:"Segoe UI Symbol",sans-serif;font-weight:400}
+#review-preview .editor header{margin-bottom:19px}
+#review-preview .editor label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+#review-preview .editor .prompt{font-size:15px;color:var(--text);margin:0 0 15px;line-height:1.75}
+#review-preview textarea{resize:vertical;display:block;width:100%;min-height:132px;background:var(--paper);border:1px solid var(--outline);border-radius:9px;padding:12px 13px;font-size:15px;line-height:1.75;outline-offset:2px}
+#review-preview textarea::placeholder{color:var(--dim)}
+#review-preview .flagset{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 17px}
+#review-preview .flagset button{flex:1 1 auto;border:1px solid var(--line);padding:5px 7px;font-size:13px;min-height:36px}
+#review-preview .flagset [aria-pressed=true]{background:var(--active);color:var(--link);border-color:var(--link)}
+#review-preview .block{width:100%}
+#review-preview .feedback{font-size:13px;margin:8px 0 0;color:var(--dim)}
+#review-preview .feedback[role=alert]{color:var(--warn)}
+#review-preview .divider{padding-top:17px;border-top:1px solid var(--line);margin-top:20px}
+#review-preview .quiet{color:var(--link);font-size:13px;padding:2px 4px;min-height:30px}
+#review-preview .editor h3{font-size:14px}
+#review-preview .editor p.small{margin-top:7px}
+#review-preview .editor .endhint{margin-top:18px;font-size:12.5px;color:var(--dim)}
+#review-preview .memo{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;line-height:1.8;color:var(--text)}
+#review-preview .prev-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#review-preview .saved{padding:14px;background:var(--floor);border-radius:8px}
+#review-preview .actions{margin-top:11px}
+#review-preview .actions button{flex:1}
+#review-preview .legacy{border-top:1px solid var(--line);margin-top:18px;padding-top:17px}
+#review-preview .legacy h2{margin-bottom:6px}
+#review-preview .legacy p{margin:7px 0;font-size:14px}
+#review-preview .pilot:not(:empty){border-bottom:1px solid var(--line);margin:0 0 17px;padding-bottom:14px}
+#review-preview .pilot mark{background:var(--hl);color:var(--fg);border-radius:3px;padding:1px 3px}
+#review-preview .pilot b{font-weight:600}
+#review-preview .pilot .small{font-size:13px}
+#review-preview .opinion .facts{border-left:2px solid var(--line);padding-left:12px}
+#review-preview .opinion{padding:12px 0;border-bottom:1px solid var(--line)}
+#review-preview .opinion details{margin-top:4px}
+#review-preview .opinion summary{padding-left:2px;color:var(--link);font-weight:400}
+#review-preview .opinion textarea{min-height:83px}
+#review-preview .legacy .alert{background:var(--floor);padding:11px 13px;border-radius:7px}
+#review-preview .smart-box{margin-top:12px}
+#review-preview .smart-box textarea{font-size:13px;min-height:195px}
+#review-preview .help{margin-top:7px}
+#review-preview .jump,#review-preview .close-tree{display:none}
+#review-preview .hair{font-weight:400;color:var(--dim)}
+html[data-review-standalone] #review-preview .layout{min-height:calc(100dvh - 56px)}
+html[data-review-standalone] #review-preview .top{position:sticky;top:0;z-index:4}
+html[data-review-standalone] #review-preview .pin{position:sticky;top:80px}
+html[data-review-standalone] #review-preview :is(.sheet,.editor,#opinions){scroll-margin-top:68px}
+@container review (max-width:1190px){
+  #review-preview .layout{grid-template-columns:210px minmax(0,1fr) 278px}
+  #review-preview .layout.noleft{grid-template-columns:minmax(0,1fr) 290px}
+  #review-preview .sheet{padding:18px 22px 24px}
+  #review-preview .editor{padding:21px 16px}
+  #review-preview .left{padding:21px 10px}
+  #review-preview #tree button{font-size:13px;padding:8px}
+  #review-preview .lead{font-size:15px}
+  #review-preview .branch{padding-left:6px}
+  #review-preview :is(td,th){padding:9px 8px}
+  #review-preview .lawtabs button{font-size:12px;padding:5px 7px}
+}
+@container review (max-width:960px){
+  #review-preview .layout,#review-preview .layout.noleft{grid-template-columns:minmax(0,1fr) 294px}
+  #review-preview .left{display:none;border:0;padding:20px;grid-column:1/-1}
+  #review-preview .layout.showtree .left{display:block}
+  #review-preview .close-tree{display:inline-flex}
+  #review-preview .sheet{padding:17px 19px 24px}
+  #review-preview .top{padding:8px 15px}
+  #review-preview .branch{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+  html[data-review-standalone] #review-preview .left .pin{position:static}
+}
+@container review (max-width:730px){
+  #review-preview .layout,#review-preview .layout.noleft{display:block}
+  #review-preview .editor{padding:21px 18px 30px;border:0;border-top:1px solid var(--line)}
+  #review-preview .top{gap:5px;padding:8px 10px}
+  #review-preview .top .tag,#review-preview .top .slash,#review-preview .top .desk-name{display:none}
+  #review-preview .jump{display:inline-flex}
+  #review-preview button{min-height:39px}
+  #review-preview .top button{font-size:13px;padding:5px 8px}
+  #review-preview .brand{font-size:14px}
+  #review-preview .sheet{padding:14px 17px}
+  #review-preview h1{font-size:23px}
+  #review-preview .navline{margin-bottom:9px}
+  #review-preview .case,#review-preview .sources{margin-top:19px}
+  #review-preview textarea{font-size:16px}
+  #review-preview :is(td,th){font-size:13px;padding:9px 7px}
+  #review-preview .lawtext .refs{padding-left:0}
+  html[data-review-standalone] #review-preview .pin{position:static}
+}
+@container review (max-width:393px){
+  #review-preview .top .brand{font-size:13px}
+  #review-preview .byline{font-size:13px}
+  #review-preview .sheet{padding:12px}
+  #review-preview :is(td,th){font-size:12px;padding:9px 4px}
+  #review-preview .top .download{display:none}
+  #review-preview #treeToggle{padding:4px 5px}
+  #review-preview .steppers{gap:1px}
+  #review-preview .steppers button{padding:1px 4px;min-width:28px}
+}
+@media (pointer:coarse){
+  #review-preview :is(button,summary,.quiet,.steppers button,.top button,.flagset button){min-height:44px}
+}
+#review-preview .pair{margin:21px 0 0}
+#review-preview .pair .pairbar{gap:7px;align-items:center;margin-bottom:14px}
+#review-preview .segment{display:flex;align-items:stretch;gap:2px;background:var(--floor);padding:3px;border-radius:8px;flex-wrap:wrap}
+#review-preview .segment button{font-size:13px;padding:4px 11px;color:var(--dim);min-height:29px;border-radius:6px}
+#review-preview .segment button[aria-pressed=true]{color:var(--ink);font-weight:600;background:var(--paper);box-shadow:0 1px 3px #00000014,0 0 0 1px #88888814}
+#review-preview .source-pair{position:relative;display:grid;grid-template-columns:27px 1fr;gap:0 10px}
+#review-preview .source-pair+.source-pair{margin-top:15px}
+#review-preview .source-pair:first-child:before{content:"";position:absolute;width:0;left:13px;top:23px;bottom:-17px;border-left:1px dashed var(--outline)}
+#review-preview .hue0{--hl:light-dark(#fae9bd,#533f1b);--fg:light-dark(#764600,#f9d68e);--strong:light-dark(#ac7317,#e2bb79)}
+#review-preview .hue1{--hl:light-dark(#dceaf8,#243f5c);--fg:light-dark(#224e79,#bbdcfe);--strong:light-dark(#4e83b3,#87b6e2)}
+#review-preview .key{width:26px;height:26px;display:inline-grid;place-items:center;flex:none;border-radius:6px;background:var(--hl);color:var(--fg);font-size:13px;font-weight:650;font-family:"Segoe UI",sans-serif}
+#review-preview .qtext{font-size:16px;line-height:1.9;color:var(--text);margin-top:3px}
+#review-preview .qtext mark{background:var(--hl);color:var(--fg);font-weight:640;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:inset 0 -1.5px var(--strong);border-radius:3px;padding:2px 2px}
+#review-preview .qtext a{display:inline;white-space:normal;line-height:inherit;font-size:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-style:dashed;text-decoration-color:var(--dim);text-underline-offset:4px}
+#review-preview .qtext a:hover{background:var(--hl);color:var(--fg)}
+#review-preview .qtext a.here{text-decoration:none}
+#review-preview mark.unit{white-space:nowrap}
+#review-preview .origin{font-size:13px;color:var(--dim)}
+#review-preview .origin strong{font-size:14px;font-weight:620;color:var(--ink)}
+#review-preview .meaning{margin:14px 0 0 37px;padding:11px 14px;background:var(--floor);font-size:14px;color:var(--text);border-radius:7px}
+#review-preview .meaning button{font-size:13px;color:var(--link);padding:1px 5px;min-height:26px}
+#review-preview #trace{font-size:13px;color:var(--dim)}
+#review-preview #trace div{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+#review-preview .fact-label{color:var(--dim);font-size:13px;font-weight:500;white-space:nowrap;margin-right:.65em}
+#review-preview .pin:has(.smart-box:not([hidden])),#review-preview .pin:has(#versions:not([hidden])){position:static}
+#review-preview #evidence-pick{background:var(--floor);border-radius:7px;font-size:13px;padding:9px 11px;margin-bottom:14px}
+#review-preview .thinlink{color:var(--link);font-size:13px;background:none;border:0;padding:0;min-height:24px}
+#review-preview #source-name{font-size:12px}
+#review-preview .marked-excerpt{display:inline;color:var(--fg);background:var(--hl);font-weight:550;padding:1px 3px;border-radius:3px}
+#review-preview .editor .small-stack{display:grid;gap:7px}
+#review-preview .e-btn{color:var(--link);font-weight:500}
+#review-preview .taskgroup{margin-top:8px}
+#review-preview .taskgroup+.taskgroup{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+#review-preview .taskgroup h3{font-size:14px;font-weight:600;margin:0 0 3px 4px}
+#review-preview .alone{display:none}
+html[data-review-standalone] #review-preview .alone{display:inline-flex}
+#review-preview .editor .about{font-size:13px;padding:8px 0;color:var(--dim);font-weight:500}
+@container review (max-width:1190px){#review-preview .qtext{font-size:15px}#review-preview .segment button{padding:4px 8px}#review-preview .meaning{margin-left:0}}
+@container review (max-width:730px){#review-preview .source-pair{grid-template-columns:23px 1fr;gap:8px}#review-preview .key{width:23px;height:23px}#review-preview .source-pair:first-child:before{left:11px}#review-preview .segment button{min-height:34px}#review-preview .qtext{line-height:1.88}#review-preview .segment{gap:1px}#review-preview .pairbar h2{font-size:16px}}
+#review-preview .top{gap:7px}
+#review-preview .top button{gap:3px}
+#review-preview #connection{color:var(--dim);font-size:13px;border:1px solid var(--line);border-radius:18px;padding:4px 11px;min-height:31px}
+#review-preview .statusdot{width:7px;height:7px;border-radius:50%;background:var(--link);margin-right:4px}
+#review-preview.disconnected .statusdot{background:var(--warn)}
+#review-preview #handoff{padding:16px 27px;background:var(--floor);border-bottom:1px solid var(--line)}
+#review-preview .handoff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:12px;font-size:14px}
+#review-preview .handoff-grid p{margin-top:5px}
+#review-preview #scenario{max-width:100%;margin:4px 0 0 12px;color:var(--ink);background:var(--paper);border:1px solid var(--outline);border-radius:6px;padding:5px 8px;font:inherit}
+#review-preview .result{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--text);background:var(--active);padding:7px 14px}
+#review-preview .reading-row{justify-content:space-between;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+#review-preview #reading{background:transparent;padding:0;gap:18px}
+#review-preview #reading button{padding:0 1px 5px;line-height:1.75;border-radius:0;color:var(--dim);box-shadow:none;background:none;border:0;border-bottom:2px solid transparent;min-height:31px;font-size:15px}
+#review-preview #reading button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#review-preview .pair{margin:16px 0 21px}
+#review-preview .fold,#review-preview .further{border-top:1px solid var(--line);margin:0;padding:0}
+#review-preview .fold>summary,#review-preview .further summary{font-weight:500;min-height:45px;padding:10px 0}
+#review-preview .case,#review-preview .sources{margin:3px 0 17px}
+#review-preview .case>.split,#review-preview .sources>.split{display:none}
+#review-preview .editor header{margin-bottom:15px}
+#review-preview .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:19px}
+#review-preview .picks button{border:1px solid var(--outline);justify-content:flex-start;min-height:45px;padding:8px;gap:7px;font-size:14px}
+#review-preview .radio{width:14px;height:14px;border:1px solid var(--outline);border-radius:50%;flex:none}
+#review-preview .picks [aria-pressed=true]{background:var(--active);color:var(--link);font-weight:600;border-color:var(--link)}
+#review-preview .picks [aria-pressed=true] .radio{border:4px solid var(--link);background:var(--paper)}
+#review-preview #note{min-height:90px;padding:10px 12px;font-size:14px}
+#review-preview .flagset{gap:9px;margin:9px 0 16px}
+#review-preview .flagset button{flex:1}
+#review-preview .btns{justify-content:space-between;margin:6px 0}
+#review-preview .btns button{padding-inline:3px;color:var(--dim);font-size:13px}
+#review-preview .divider{padding-top:15px;margin-top:8px}
+#review-preview .editor .endhint{margin-top:12px}
+#review-preview #brief{margin-top:7px}
+#review-preview #commit,#review-preview #continue{margin:11px 0 0}
+#review-preview .picks+.flagset{margin-top:0}
+#review-preview .feedback[role=alert]{padding:10px;background:var(--floor);border-left:3px solid var(--warn)}
+#review-preview #notice:empty{display:none}
+#review-preview #fix{display:block}
+#review-preview .editor label{font-size:13px}
+#review-preview .pin:has(.feedback[role=alert]:not(:empty)){position:static}
+@container review (min-width:1220px){#review-preview.in-depth #fragments{display:grid;grid-template-columns:1fr 1fr;gap:20px}#review-preview.in-depth .source-pair{margin:0;align-items:start}#review-preview.in-depth .source-pair:before{display:none}#review-preview.in-depth .meaning{margin-left:0}}
+@container review (max-width:1190px){#review-preview .picks button{font-size:13px;padding:7px;gap:5px}}
+@container review (max-width:730px){#review-preview .host-name,#review-preview .download{display:none}#review-preview .top{padding:7px 8px;gap:5px}#review-preview #connection{font-size:12px;padding:3px 7px}#review-preview .picks button{font-size:15px}#review-preview #note{font-size:16px}#review-preview #reading-caption{font-size:12px}#review-preview .top button{padding:5px 6px}#review-preview .top .brand{font-size:13px}#review-preview .editor{padding-top:15px}}
+@container review (max-width:380px){#review-preview .top .brand{display:none}#review-preview #connection{margin-left:0;margin-right:auto}#review-preview .picks button{font-size:14px}#review-preview .picks{gap:6px}}
+
+/* Editorial palette and type inspired by @Acfufu, issue 1966 prototype C */
+#review-preview{color-scheme:light;--paper:#fff;--floor:#f4f8fd;--ink:#181830;--text:#232a47;--line:#ccd9ef;--outline:#96b0dc;--link:#1854c0;--active:#dfecfe;--nav:#dfecfe;--dim:#526188;--focus:#1854c0;--warn:#865421;--book:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif}
+#review-preview :is(h1,h2,.brand,.lawtext){font-family:var(--book);font-weight:700}
+#review-preview .lawtext{font-weight:400}
+#review-preview .brand{font-family:Georgia,serif;font-size:19px;color:var(--link)}
+#review-preview .top{border-top:3px solid var(--link)}
+#review-preview #tree button[aria-current=true]{color:var(--link);box-shadow:inset 3px 0 var(--link);border-radius:0}
+#review-preview .meter{height:2px}
+#review-preview .editor{background:#f8fbff}
+#review-preview #note{min-height:145px;background:white;border-radius:4px;padding:14px;line-height:1.85}
+#review-preview .optional{margin:12px 0;border-block:1px solid var(--line)}
+#review-preview .optional summary{color:var(--dim);font-weight:500}
+#review-preview .solid{background:#1854c0;color:white;border-radius:4px}
+#review-preview .credit{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);line-height:1.85}
+#review-preview .credit a{color:var(--link);text-underline-offset:3px}
+#review-preview .lead{border-left:2px solid #96b0dc;padding-left:14px}
+
+</style>
+<header class="top">
+  <button id="treeToggle" aria-label="问题树" aria-controls="sidebar" aria-expanded="true"><span class="rail-icon" aria-hidden="true"></span></button>
+  <span class="brand">Lean CN Law</span><span class="slash">/</span><span class="desk-name subtle">争点复核</span>
+  <button id="connection" class="push" aria-expanded="false" aria-controls="handoff"><span class="statusdot"></span><span class="host-name">本机 </span>Harness · 模拟</button>
+  <button id="export" disabled><span class="download" aria-hidden="true">↓</span>导出<span class="host-name">记录</span></button>
+  <button id="jump" class="jump outline">写意见</button>
+</header>
+<section id="handoff" hidden aria-label="本机 Harness 交接">
+  <div class="split"><h2>本机交接演示</h2><button class="outline" id="close-handoff">收起</button></div>
+  <div class="handoff-grid">
+    <div><h3>贡献者 · 准备公开材料</h3><div class="small">lean-cn-law-review-prepare</div><p>用同版题包交叉核对，保留反例、证据和未决事项。</p></div>
+    <div><h3>律师 · 确认本人意见</h3><div class="small">lean-cn-law-review-commit</div><p>目标分支 <b>review-data</b>。当前为静态演示，未连接 Git 或本机助手。</p></div>
+    <div><label for="scenario"><b>模拟交接情形</b></label><select id="scenario"><option value="ok">允许提交</option><option value="denied">没有分支写权限</option><option value="stale">题包已更新</option></select><p id="receipt" aria-live="polite"></p></div>
+  </div>
+</section>
+<div id="done" class="result" hidden role="status"></div>
+<div id="layout" class="layout">
+  <aside class="left" id="sidebar" aria-label="按法律方向选题">
+    <div class="pin">
+      <div class="leftTop">
+        <div class="split"><h2>问题树</h2><span class="small" id="progress"></span><button class="close-tree" id="closeTree" aria-label="收起问题树">收起</button></div>
+        <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+      </div>
+      <div class="law">社会法　/　劳动用工</div>
+      <nav id="tree" aria-label="复核争点"></nav>
+    </div>
+  </aside>
+  <main id="sheet" class="sheet">
+    <div class="split navline">
+      <span class="byline" id="law"></span>
+      <div class="row steppers">
+        <button id="prev" aria-label="上一争点">‹</button><span id="number"></span><button id="next" aria-label="下一争点">›</button>
+      </div>
+    </div>
+    <div id="issue-title" aria-live="polite"></div>
+    <div class="row reading-row"><div class="segment" id="reading" role="group" aria-label="阅读方式"><button id="quick" aria-pressed="true">速审</button><button id="full" aria-pressed="false">精读</button></div><span class="small" id="reading-caption">只看主要争点</span></div>
+    <section id="pair" class="pair" aria-label="对照两处原文"></section>
+    <details class="fold" id="facts"><summary id="fact-title">边界算例</summary><section class="case" id="example"></section></details>
+    <details class="fold" id="laws"><summary id="law-title">关联法条</summary><section class="sources" aria-label="法条原文和关联">
+      <div class="split"><h2>相关依据</h2><span class="small" id="source-name"></span></div>
+      <div class="row lawtabs" id="citations" role="group" aria-label="选择相关条文"></div>
+      <div id="quote" class="lawtext" aria-live="polite"></div>
+    </section></details>
+    <div id="boundary" class="further"></div>
+    <section id="opinions" hidden class="legacy"></section>
+  </main>
+  <aside class="editor" id="editor" aria-label="本争点的意见">
+    <div class="pin">
+      <header class="split"><h2>我的批注</h2><span class="tag" id="stage"></span></header>
+      <div id="panel"></div>
+      <div id="help"></div>
+      <div id="notice" role="status" aria-live="polite" class="feedback"></div>
+      <div class="endhint" id="hint"></div>
+      <div class="credit">感谢 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/1966#issuecomment-7683791570" target="_blank" rel="noopener noreferrer">@Acfufu 提供原型 C ↗</a><br>本版借鉴其蓝白配色、宋体排版与细线分隔。</div>
+    </div>
+  </aside>
+</div>
+<script>
+(()=>{
+"use strict";
+const root=document.getElementById("review-preview");
+const $=id=>root.querySelector("#"+id);
+const bundle={"base":"b87ece69ba37b53ddc4fd0ae3b78a38a76542f92","commit":"4b7bf371f16bc22c1f4bfbdda1b903ecb3dc402c","parents":{"54190c21107c":{"question":{"id":"54190c21107c","key":"e38712583a2b5e365c04ccf9","edition":"8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f","title":"《劳动合同法》第十四条第二款第（三）项","source_url":null},"claim":"保留两种旧解读的条件证明，作为历史对照","models":[{"arguments":["可逐项比对引文中的订立次数、排除情形与续订。"],"assessment":"yes","counterexamples":[],"id":"54190c21107c","key":"e38712583a2b5e365c04ccf9","model":"模型 A","model_snapshot":null,"objections":[],"open_questions":[],"participant":"model-a","premises":["题面场景为连续订立两次固定期限劳动合同后考虑续订，且须核对引文列举的排除情形。"],"prompt_version":"demo-v1","reason":"题面引文确实把连续两次订立、列举的排除情形和续订写进同一项。作为历史条件对照，题面摘要有对应的文字依据。","role":"原文核对","round":1,"sources":["题面摘录《劳动合同法》第十四条第二款第（三）项。"]},{"arguments":[],"assessment":"depends","counterexamples":[],"id":"54190c21107c","key":"e38712583a2b5e365c04ccf9","model":"模型 B","model_snapshot":null,"objections":["两种旧解读的历史对照与现行个案判断需要分别提问。"],"open_questions":["该个案的续订事实与适用时点分别是什么？"],"participant":"model-b","premises":["沿用题面对历史解释与现行规则的区分。"],"prompt_version":"demo-v1","reason":"题面区分历史对照与现行口径。若用于判断具体续订请求，还要核对施行日期与个案适用条件。","role":"条件解释","round":1,"sources":["题面摘录《劳动合同法》第十四条第二款第（三）项及题面摘要。"]},{"arguments":[],"assessment":"yes","counterexamples":[],"id":"54190c21107c","key":"e38712583a2b5e365c04ccf9","model":"模型 C","model_snapshot":null,"objections":[],"open_questions":[],"participant":"model-c","premises":["此次判断限于历史对照场景。"],"prompt_version":"demo-v1","reason":"引文列出了两次固定期限合同、排除情形及续订。题面所附定理在劳动者请求续订、用人单位不同意的同一组事实下，分别按两种历史解释得出不同结果。","role":"反例检索","round":1,"sources":["题面摘录《劳动合同法》第十四条第二款第（三）项及题面摘要。","题面定理 CnLaw.Semantics.LaborContract.art14_interpretation_divergence。"]}],"notes":"保留两种旧解读的条件证明，作为历史对照。最高法2024年典型案例及法释〔2025〕12号第10、11条已回应主要续订场景；现行模型依施行日期和个案适用条件验证劳动者的请求。具体时际边界和救济仍须核实。见 #239。","issue":446,"objection":null},"896a74238945":{"question":{"id":"896a74238945","key":"0d1f30d6d0e6b1dbf5e8057a","edition":"8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f","title":"《劳动合同法》第97条","source_url":null},"claim":"第97条第2款补签义务与第82条窗口、第14条满一年节点如何衔接？","models":[{"arguments":[],"assessment":"yes","counterexamples":[],"id":"896a74238945","key":"0d1f30d6d0e6b1dbf5e8057a","model":"模型 A","model_snapshot":null,"objections":[],"open_questions":[],"participant":"model-a","premises":[],"prompt_version":"demo-v1","reason":"题面引文直接写明本法施行前已建立劳动关系、尚未书面订约与施行日起一个月内补签的关系。","role":"原文核对","round":1,"sources":["题面摘录《劳动合同法》第九十七条第二款。"]},{"arguments":[],"assessment":"yes","counterexamples":[],"id":"896a74238945","key":"0d1f30d6d0e6b1dbf5e8057a","model":"模型 B","model_snapshot":null,"objections":[],"open_questions":[],"participant":"model-b","premises":["本次仅核对引文明确列出的补签对象和期限。"],"prompt_version":"demo-v1","reason":"题面引文以施行日为补签期限起点，支持按题面区分既存劳动关系与施行后新增用工。","role":"条件解释","round":1,"sources":["题面摘录《劳动合同法》第九十七条第二款。"]},{"arguments":[],"assessment":"yes","counterexamples":[],"id":"896a74238945","key":"0d1f30d6d0e6b1dbf5e8057a","model":"模型 C","model_snapshot":null,"objections":[],"open_questions":[],"participant":"model-c","premises":[],"prompt_version":"demo-v1","reason":"题面引文列出施行前已建立劳动关系且未书面订约两个条件，足以支持题面所述的补签义务。","role":"反例检索","round":1,"sources":["题面摘录《劳动合同法》第九十七条第二款。"]}],"notes":"按月模型中，用工始于2007年1月或更早，且仅在此范围内，第82条窗口内各月都早于2008年1月。2007年1月入职时，窗口末月为2007年12月，第14条满一年节点恰在2008年1月。更早入职时，满一年节点才严格早于施行月。具体日期、过渡规则和法律后果仍待复核。","issue":446,"objection":"第98条明定2008年1月1日施行。甲的二倍工资区间及满一年节点均在施行前，依不溯及原则不能适用第82条第1款、第14条第3款；第97条第2款仅设补签义务，未设逾期制裁，算例成立。"},"bd47a752954c":{"question":{"id":"bd47a752954c","key":"cc0423deddbc8ac8716304c1","edition":"8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f","title":"《劳动合同法实施条例》第二十条","source_url":null},"claim":"定理比较第40条解除时的代通知金（实施条例第20条）与第47条第3款的经济补偿月工资","models":[{"arguments":[],"assessment":"unknown","counterexamples":[],"id":"bd47a752954c","key":"cc0423deddbc8ac8716304c1","model":"模型 A","model_snapshot":null,"objections":[],"open_questions":["能否补齐题面引用的第四十七条第三款原文和版本？"],"participant":"model-a","premises":[],"prompt_version":"demo-v1","reason":"题面给出了代通知金的标准。还需核对题面提及的另一条引文，才能复核两类给付的完整计算口径。","role":"原文核对","round":1,"sources":["题面摘录《劳动合同法实施条例》第二十条。"]},{"arguments":[],"assessment":"unknown","counterexamples":[],"id":"bd47a752954c","key":"cc0423deddbc8ac8716304c1","model":"模型 B","model_snapshot":null,"objections":[],"open_questions":["是否有能核对到给付类型及工资证据的公开案例？"],"participant":"model-b","premises":[],"prompt_version":"demo-v1","reason":"题面所附定理验证了示例工资下两种基数的大小关系。要判断是否存在实务错配，还需核对实际案件中认定的给付类型和收入记录。","role":"条件解释","round":1,"sources":["题面摘要中的上月金额与此前十一月金额。","题面定理 CnLaw.Semantics.LaborContract.notice_pay_base_divergence。"]},{"arguments":[],"assessment":"unknown","counterexamples":[],"id":"bd47a752954c","key":"cc0423deddbc8ac8716304c1","model":"模型 C","model_snapshot":null,"objections":[],"open_questions":[],"participant":"model-c","premises":[],"prompt_version":"demo-v1","reason":"题面只给出一组用于比较的金额。还缺少可供核对的实务事实，无法判断示例中的差异是否引发争议。","role":"反例检索","round":1,"sources":[]}],"notes":"定理比较第40条解除时的代通知金（实施条例第20条）与第47条第3款的经济补偿月工资。上月8,000元、此前11个月每月16,000元时，两种基数不同。两条分别规范不同给付；是否有实务错配及其成因仍待案例复核。","issue":446,"objection":null}},"batch":{"id":"demo-labor","demo":true,"schema":"cross-review/1","round":1,"replay_sha256":"2db3e9b3ae240461d4c75ea5c309dc6740d9a700bc9c0b273bb788cf3a36da4a"},"evidence":{"old14":{"title":"第14条第3款","edition":"劳动合同法 · 2007 年公布，2008 年 1 月 1 日施行","quote":["用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为用人单位与劳动者已订立无固定期限劳动合同。"],"positions":[{"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":14,"suffix":0,"path":[3]},"start":1662,"end":1713,"bodyStart":1662}],"why":"确定“满一年”的计算起点。","origin":"https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_2007.md#L63","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"3","idx":2},"read":true,"rules":[{"kind":"effect","who":"用人单位与劳动者","cond":["用人单位自用工之日起满一年不与劳动者订立书面劳动合同"],"exc":[],"when":"自用工之日起满一年","amt":"","quote":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为用人单位与劳动者已订立无固定期限劳动合同。","what":"视为已订立无固定期限劳动合同","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part001.lean#L31","extractions":[{"rule_index":0,"accepted":{"line":30,"rule":{"schema":"cnlaw.norm.v1","model":"gemini-flash-norm-pilot","prompt":"cnlaw-norm-extract-v1.0","as_of":"2026-12-12","source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"path":[3]},"refs":[],"kind":"effect","who":"用人单位与劳动者","what":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为双方已订立无固定期限劳动合同","quote":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为用人单位与劳动者已订立无固定期限劳动合同。","when":"自用工之日起满一年","cond":["用人单位不与劳动者订立书面劳动合同"]},"validity_bases":["edition"],"semantic_review":"pending"},"url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/results/norm_pilot/gemini_flash_pilot.jsonl#L30"}]},"old97":{"title":"第97条第2款","edition":"劳动合同法 · 2007 年公布，2008 年 1 月 1 日施行","quote":["本法施行前已建立劳动关系，尚未订立书面劳动合同的，应当自本法施行之日起一个月内订立。"],"positions":[{"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"start":11402,"end":11444,"bodyStart":11402}],"why":"核对施行前已用工、未签书面合同的补签期限。","origin":"https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_2007.md#L469","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"read":true,"rules":[{"kind":"duty","who":"用人单位","cond":["本法施行前已建立劳动关系","尚未订立书面劳动合同"],"exc":[],"when":"自本法施行之日起一个月内","amt":"一个月内","quote":"本法施行前已建立劳动关系，尚未订立书面劳动合同的，应当自本法施行之日起一个月内订立。","what":"订立书面劳动合同","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part002.lean#L29","extractions":[]},"old82":{"title":"第82条第1款","edition":"劳动合同法 · 2007 年公布，2008 年 1 月 1 日施行","quote":["第八十二条 用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。"],"positions":[{"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":82,"suffix":0,"path":[1]},"start":9651,"end":9707,"bodyStart":9657}],"why":"对照二倍工资的时间区间和起算用语。","origin":"https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_2007.md#L413","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":82,"articleSuffix":0},"path":"1","idx":0},"read":true,"rules":[{"kind":"penalty","who":"用人单位","cond":["自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同"],"exc":[],"when":"自用工之日起超过一个月不满一年","amt":"二倍的工资","quote":"用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。","what":"自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part002.lean#L9","extractions":[]},"old98":{"title":"第98条","edition":"劳动合同法 · 2007 年公布，2008 年 1 月 1 日施行","quote":["第九十八条 本法自2008年1月1日起施行。"],"positions":[{"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":98,"suffix":0,"path":[1]},"start":11555,"end":11577,"bodyStart":11561}],"why":"本题采用原法施行日。原题所列 2013 年 7 月 1 日是修正版施行日。","origin":"https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_2007.md#L473","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":98,"articleSuffix":0},"path":"1","idx":0},"read":true,"rules":[{"kind":"effect","who":"本法","cond":[],"exc":[],"when":"2008年1月1日起","amt":"","quote":"本法自2008年1月1日起施行。","what":"施行","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part002.lean#L31","extractions":[]},"renew":{"title":"第14条第2款","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["用人单位与劳动者协商一致，可以订立无固定期限劳动合同。有下列情形之一，劳动者提出或者同意续订、订立劳动合同的，除劳动者提出订立固定期限劳动合同外，应当订立无固定期限劳动合同：","（三）连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2]},"start":1413,"end":1500,"bodyStart":1413},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2,3]},"start":1592,"end":1649,"bodyStart":1592}],"why":"款首和第（三）项分别说明劳动者意愿及续订条件。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L57-L63","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"2","idx":1},"read":true,"rules":[{"kind":"duty","who":"用人单位","cond":["劳动者提出或者同意续订、订立劳动合同","有法定情形之一"],"exc":["劳动者提出订立固定期限劳动合同"],"when":"","amt":"","quote":"有下列情形之一，劳动者提出或者同意续订、订立劳动合同的，除劳动者提出订立固定期限劳动合同外，应当订立无固定期限劳动合同：","what":"订立无固定期限劳动合同","scope":"","refs":[]},{"kind":"permission","who":"用人单位与劳动者","cond":["协商一致"],"exc":[],"when":"","amt":"","quote":"用人单位与劳动者协商一致，可以订立无固定期限劳动合同。","what":"订立无固定期限劳动合同","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part001.lean#L30","extractions":[{"rule_index":0,"accepted":{"line":29,"rule":{"schema":"cnlaw.norm.v1","model":"gemini-flash-norm-pilot","prompt":"cnlaw-norm-extract-v1.0","as_of":"2026-12-12","source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"path":[2]},"refs":[],"kind":"duty","who":"用人单位","what":"在连续工作满十年等法定情形下，劳动者提出或者同意续订、订立劳动合同时应当订立无固定期限劳动合同","quote":"有下列情形之一，劳动者提出或者同意续订、订立劳动合同的，除劳动者提出订立固定期限劳动合同外，应当订立无固定期限劳动合同：","cond":["劳动者在该用人单位连续工作满十年","用人单位初次实行劳动合同制度或国有企业改制重新订立合同时劳动者连续工作满十年且距法定退休年龄不足十年","连续订立二次固定期限劳动合同且劳动者没有本法第三十九条和第四十条第一项、第二项规定情形而续订劳动合同"],"exc":["劳动者提出订立固定期限劳动合同"]},"validity_bases":["edition"],"semantic_review":"pending"},"url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/results/norm_pilot/gemini_flash_pilot.jsonl#L29"}]},"exc39":{"title":"第39条","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["第三十九条 劳动者有下列情形之一的，用人单位可以解除劳动合同：","（一）在试用期间被证明不符合录用条件的；","（二）严重违反用人单位的规章制度的；","（三）严重失职，营私舞弊，给用人单位造成重大损害的；","（四）劳动者同时与其他用人单位建立劳动关系，对完成本单位的工作任务造成严重影响，或者经用人单位提出，拒不改正的；","（五）因本法第二十六条第一款第一项规定的情形致使劳动合同无效的；","（六）被依法追究刑事责任的。"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1]},"start":4364,"end":4395,"bodyStart":4370},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1,1]},"start":4397,"end":4417,"bodyStart":4397},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1,2]},"start":4419,"end":4437,"bodyStart":4419},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1,3]},"start":4439,"end":4465,"bodyStart":4439},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1,4]},"start":4467,"end":4523,"bodyStart":4467},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1,5]},"start":4525,"end":4557,"bodyStart":4525},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":39,"suffix":0,"path":[1,6]},"start":4559,"end":4573,"bodyStart":4559}],"why":"逐项核对续订条件中的排除情形。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L185-L197"},"exc40":{"title":"第40条第1、2项","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["第四十条 有下列情形之一的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同：","（一）劳动者患病或者非因工负伤，在规定的医疗期满后不能从事原工作，也不能从事由用人单位另行安排的工作的；","（二）劳动者不能胜任工作，经过培训或者调整工作岗位，仍不能胜任工作的；"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1]},"start":4575,"end":4635,"bodyStart":4580},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1,1]},"start":4637,"end":4689,"bodyStart":4637},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1,2]},"start":4691,"end":4726,"bodyStart":4691}],"why":"核对医疗期满、不能胜任工作等情形。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L199-L203"},"dismiss":{"title":"第40条","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["第四十条 有下列情形之一的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同：","（一）劳动者患病或者非因工负伤，在规定的医疗期满后不能从事原工作，也不能从事由用人单位另行安排的工作的；","（二）劳动者不能胜任工作，经过培训或者调整工作岗位，仍不能胜任工作的；","（三）劳动合同订立时所依据的客观情况发生重大变化，致使劳动合同无法履行，经用人单位与劳动者协商，未能就变更劳动合同内容达成协议的。"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1]},"start":4575,"end":4635,"bodyStart":4580},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1,1]},"start":4637,"end":4689,"bodyStart":4637},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1,2]},"start":4691,"end":4726,"bodyStart":4691},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1,3]},"start":4728,"end":4793,"bodyStart":4728}],"why":"先辨明题中的解除方式和额外给付。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L199-L205","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":40,"articleSuffix":0},"path":"1","idx":0},"read":true,"rules":[{"kind":"permission","who":"用人单位","cond":["有本条所列情形之一","提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资"],"exc":[],"when":"提前三十日","amt":"额外支付一个月工资","quote":"有下列情形之一的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同：","what":"解除劳动合同","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part001.lean#L72","extractions":[{"rule_index":0,"accepted":{"line":36,"rule":{"schema":"cnlaw.norm.v1","model":"gemini-flash-norm-pilot","prompt":"cnlaw-norm-extract-v1.0","as_of":"2026-12-12","source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"path":[1]},"refs":[],"kind":"permission","who":"用人单位","what":"在医疗期满不能工作、培训调岗后仍不胜任或客观情况重大变化协商未成时，提前三十日书面通知或额外支付一个月工资后解除劳动合同","quote":"有下列情形之一的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同：","when":"提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后","cond":["劳动者患病或者非因工负伤在规定医疗期满后不能从事原工作也不能从事另行安排的工作","劳动者不能胜任工作且经培训或者调整工作岗位仍不能胜任","劳动合同订立时所依据的客观情况发生重大变化致使无法履行且协商未能达成变更协议"]},"validity_bases":["edition"],"semantic_review":"pending"},"url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/results/norm_pilot/gemini_flash_pilot.jsonl#L36"}]},"comp":{"title":"第46条第3项","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["第四十六条 有下列情形之一的，用人单位应当向劳动者支付经济补偿：","（三）用人单位依照本法第四十条规定解除劳动合同的；"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":46,"suffix":0,"path":[1]},"start":5800,"end":5832,"bodyStart":5806},{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":46,"suffix":0,"path":[1,3]},"start":5910,"end":5935,"bodyStart":5910}],"why":"核对经济补偿的给付事由。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L259-L265","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":46,"articleSuffix":0},"path":"1","idx":0},"read":true,"rules":[{"kind":"duty","who":"用人单位","cond":["有本条所列情形之一"],"exc":[],"when":"","amt":"","quote":"有下列情形之一的，用人单位应当向劳动者支付经济补偿：","what":"向劳动者支付经济补偿","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part001.lean#L80","extractions":[]},"avg":{"title":"第47条第3款","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["本条所称月工资是指劳动者在劳动合同解除或者终止前十二个月的平均工资。"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":47,"suffix":0,"path":[3]},"start":6273,"end":6307,"bodyStart":6273}],"why":"核对经济补偿所用的月工资。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L279","item":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":47,"articleSuffix":0},"path":"3","idx":2},"read":true,"rules":[{"kind":"definition","who":"月工资","cond":[],"exc":[],"when":"","amt":"十二个月","quote":"本条所称月工资是指劳动者在劳动合同解除或者终止前十二个月的平均工资。","what":"是指劳动者在劳动合同解除或者终止前十二个月的平均工资","scope":"","refs":[]}]},"normurl":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/CnLawNational/N/Social/S018/Part001.lean#L83","extractions":[{"rule_index":0,"accepted":{"line":39,"rule":{"schema":"cnlaw.norm.v1","model":"gemini-flash-norm-pilot","prompt":"cnlaw-norm-extract-v1.0","as_of":"2026-12-12","source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":47,"path":[3]},"refs":[],"kind":"definition","who":"用人单位与劳动者","what":"界定第四十七条所称月工资为劳动者在劳动合同解除或者终止前十二个月的平均工资","quote":"本条所称月工资是指劳动者在劳动合同解除或者终止前十二个月的平均工资。","when":"劳动合同解除或者终止前十二个月"},"validity_bases":["edition"],"semantic_review":"pending"},"url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/results/norm_pilot/gemini_flash_pilot.jsonl#L39"}]},"cap":{"title":"第47条第2款","edition":"劳动合同法 · 2012 年修正，2013 年 7 月 1 日施行","quote":["劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。"],"positions":[{"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":47,"suffix":0,"path":[2]},"start":6177,"end":6271,"bodyStart":6177}],"why":"核对工资标准和年限是否受限。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law.md#L277"},"impl11":{"title":"条例第11条","edition":"劳动合同法实施条例 · 2008 年 9 月 18 日施行","quote":["第十一条 除劳动者与用人单位协商一致的情形外，劳动者依照劳动合同法第十四条第二款的规定，提出订立无固定期限劳动合同的，用人单位应当与其订立无固定期限劳动合同。对劳动合同的内容，双方应当按照合法、公平、平等自愿、协商一致、诚实信用的原则协商确定；对协商不一致的内容，依照劳动合同法第十八条的规定执行。"],"positions":[{"source":{"corpus":"labor_contract_law_impl","sha256":"fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0","article":11,"suffix":0,"path":[1]},"start":1106,"end":1255,"bodyStart":1111}],"why":"区分订立合同的条件与合同内容的协商。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_impl.md#L35"},"pay":{"title":"条例第20条","edition":"劳动合同法实施条例 · 2008 年 9 月 18 日施行","quote":["第二十条 用人单位依照劳动合同法第四十条的规定，选择额外支付劳动者一个月工资解除劳动合同的，其额外支付的工资应当按照该劳动者上一个月的工资标准确定。"],"positions":[{"source":{"corpus":"labor_contract_law_impl","sha256":"fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0","article":20,"suffix":0,"path":[1]},"start":2912,"end":2986,"bodyStart":2917}],"why":"核对额外支付一个月工资所用的标准。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_impl.md#L109"},"gross":{"title":"条例第27条","edition":"劳动合同法实施条例 · 2008 年 9 月 18 日施行","quote":["第二十七条 劳动合同法第四十七条规定的经济补偿的月工资按照劳动者应得工资计算，包括计时工资或者计件工资以及奖金、津贴和补贴等货币性收入。劳动者在劳动合同解除或者终止前12个月的平均工资低于当地最低工资标准的，按照当地最低工资标准计算。劳动者工作不满12个月的，按照实际工作的月数计算平均工资。"],"positions":[{"source":{"corpus":"labor_contract_law_impl","sha256":"fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0","article":27,"suffix":0,"path":[1]},"start":3639,"end":3785,"bodyStart":3645}],"why":"计算前要核对收入项目、工作月数和当地最低工资。","origin":"","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_contract_law_impl.md#L135"},"extend":{"title":"解释第10条","edition":"劳动争议司法解释（二） · 法释〔2025〕12号 · 2025 年 9 月 1 日施行","quote":["第十条 有下列情形之一的，人民法院应认定为符合劳动合同法第十四条第二款第三项“连续订立二次固定期限劳动合同”的规定：","（一）用人单位与劳动者协商延长劳动合同期限累计达到一年以上，延长期限届满的；"],"positions":[{"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":10,"suffix":0,"path":[1]},"start":1434,"end":1492,"bodyStart":1438},{"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":10,"suffix":0,"path":[1,1]},"start":1494,"end":1532,"bodyStart":1494}],"why":"本题只比较第（一）项中的协商延长及届满条件。","origin":"https://www.court.gov.cn/fabu/xiangqing/472691.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_dispute_interp2.md#L53-L55"},"continue":{"title":"解释第11条","edition":"劳动争议司法解释（二） · 法释〔2025〕12号 · 2025 年 9 月 1 日施行","quote":["第十一条 劳动合同期满后，劳动者仍在用人单位工作，用人单位未表示异议超过一个月，劳动者请求用人单位以原条件续订劳动合同的，人民法院依法予以支持。","符合订立无固定期限劳动合同情形，劳动者请求用人单位以原条件订立无固定期限劳动合同的，人民法院依法予以支持。","用人单位解除劳动合同，劳动者请求用人单位依法承担解除劳动合同法律后果的，人民法院依法予以支持。"],"positions":[{"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":11,"suffix":0,"path":[1]},"start":1669,"end":1741,"bodyStart":1674},{"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":11,"suffix":0,"path":[2]},"start":1743,"end":1796,"bodyStart":1743},{"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":11,"suffix":0,"path":[3]},"start":1798,"end":1845,"bodyStart":1798}],"why":"另查期满后继续工作和劳动者提出的请求。","origin":"https://www.court.gov.cn/fabu/xiangqing/472691.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_dispute_interp2.md#L63-L67"},"date":{"title":"解释第21条","edition":"劳动争议司法解释（二） · 法释〔2025〕12号 · 2025 年 9 月 1 日施行","quote":["第二十一条 本解释自2025年9月1日起施行。《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款同时废止。最高人民法院此前发布的司法解释与本解释不一致的，以本解释为准。"],"positions":[{"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":21,"suffix":0,"path":[1]},"start":3300,"end":3410,"bodyStart":3306}],"why":"确认生效时间，再查该解释能否适用于具体争议。","origin":"https://www.court.gov.cn/fabu/xiangqing/472691.html","url":"https://github.com/lean-cn-law/lean-cn-law/blob/b87ece69ba37b53ddc4fd0ae3b78a38a76542f92/corpus/labor_dispute_interp2.md#L111"}},"pairs":{"year":[["起算点",{"key":"old97","part":0,"start":27,"stop":35,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"span":{"start":11429,"end":11437},"value":"自本法施行之日起","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"when","value":"自本法施行之日起一个月内","normVersion":"2013-07-01"},"pilot":[]},{"key":"old14","part":0,"start":4,"stop":10,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":14,"suffix":0,"path":[3]},"span":{"start":1666,"end":1672},"value":"自用工之日起","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"3","idx":2},"rule":0,"field":"when","value":"自用工之日起满一年","normVersion":"2013-07-01"},"pilot":[{"extraction":0,"fields":[{"field":"when","index":null,"value":"自用工之日起满一年"},{"field":"what","index":null,"value":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为双方已订立无固定期限劳动合同"}]}]}],["期限",{"key":"old97","part":0,"start":35,"stop":39,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"span":{"start":11437,"end":11441},"value":"一个月内","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"when","value":"自本法施行之日起一个月内","normVersion":"2013-07-01"},"pilot":[]},{"key":"old14","part":0,"start":10,"stop":13,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":14,"suffix":0,"path":[3]},"span":{"start":1672,"end":1675},"value":"满一年","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"3","idx":2},"rule":0,"field":"when","value":"自用工之日起满一年","normVersion":"2013-07-01"},"pilot":[{"extraction":0,"fields":[{"field":"when","index":null,"value":"自用工之日起满一年"},{"field":"what","index":null,"value":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为双方已订立无固定期限劳动合同"}]}]}],["未签合同",{"key":"old97","part":0,"start":13,"stop":23,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"span":{"start":11415,"end":11425},"value":"尚未订立书面劳动合同","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"cond","value":"尚未订立书面劳动合同","normVersion":"2013-07-01","index":1},"pilot":[]},{"key":"old14","part":0,"start":13,"stop":26,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":14,"suffix":0,"path":[3]},"span":{"start":1675,"end":1688},"value":"不与劳动者订立书面劳动合同","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"3","idx":2},"rule":0,"field":"cond","value":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同","normVersion":"2013-07-01","index":0},"pilot":[{"extraction":0,"fields":[{"field":"cond","index":0,"value":"用人单位不与劳动者订立书面劳动合同"},{"field":"what","index":null,"value":"用人单位自用工之日起满一年不与劳动者订立书面劳动合同的，视为双方已订立无固定期限劳动合同"}]}]}]],"double":[["起算点",{"key":"old97","part":0,"start":27,"stop":35,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"span":{"start":11429,"end":11437},"value":"自本法施行之日起","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"when","value":"自本法施行之日起一个月内","normVersion":"2013-07-01"},"pilot":[]},{"key":"old82","part":0,"start":10,"stop":16,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":82,"suffix":0,"path":[1]},"span":{"start":9661,"end":9667},"value":"自用工之日起","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":82,"articleSuffix":0},"path":"1","idx":0},"rule":0,"field":"when","value":"自用工之日起超过一个月不满一年","normVersion":"2013-07-01"},"pilot":[]}],["期限",{"key":"old97","part":0,"start":35,"stop":39,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"span":{"start":11437,"end":11441},"value":"一个月内","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"when","value":"自本法施行之日起一个月内","normVersion":"2013-07-01"},"pilot":[]},{"key":"old82","part":0,"start":16,"stop":25,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":82,"suffix":0,"path":[1]},"span":{"start":9667,"end":9676},"value":"超过一个月不满一年","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":82,"articleSuffix":0},"path":"1","idx":0},"rule":0,"field":"when","value":"自用工之日起超过一个月不满一年","normVersion":"2013-07-01"},"pilot":[]}],["未签合同",{"key":"old97","part":0,"start":13,"stop":23,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":97,"suffix":0,"path":[2]},"span":{"start":11415,"end":11425},"value":"尚未订立书面劳动合同","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":97,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"cond","value":"尚未订立书面劳动合同","normVersion":"2013-07-01","index":1},"pilot":[]},{"key":"old82","part":0,"start":25,"stop":38,"source":{"corpus":"labor_contract_law_2007","sha256":"18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0","article":82,"suffix":0,"path":[1]},"span":{"start":9676,"end":9689},"value":"未与劳动者订立书面劳动合同","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":82,"articleSuffix":0},"path":"1","idx":0},"rule":0,"field":"cond","value":"自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同","normVersion":"2013-07-01","index":0},"pilot":[]}]],"consent":[["续订意愿",{"key":"renew","part":0,"start":35,"stop":53,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2]},"span":{"start":1448,"end":1466},"value":"劳动者提出或者同意续订、订立劳动合同","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"cond","value":"劳动者提出或者同意续订、订立劳动合同","normVersion":"2013-07-01","index":0},"pilot":[{"extraction":0,"fields":[{"field":"what","index":null,"value":"在连续工作满十年等法定情形下，劳动者提出或者同意续订、订立劳动合同时应当订立无固定期限劳动合同"}]}]},{"key":"renew","part":1,"start":49,"stop":56,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2,3]},"span":{"start":1641,"end":1648},"value":"续订劳动合同的","norm":null,"pilot":[]}],["排除条件",{"key":"renew","part":0,"start":56,"stop":71,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2]},"span":{"start":1469,"end":1484},"value":"劳动者提出订立固定期限劳动合同","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":14,"articleSuffix":0},"path":"2","idx":1},"rule":0,"field":"exc","value":"劳动者提出订立固定期限劳动合同","normVersion":"2013-07-01","index":0},"pilot":[{"extraction":0,"fields":[{"field":"exc","index":0,"value":"劳动者提出订立固定期限劳动合同"}]}]},{"key":"renew","part":1,"start":19,"stop":48,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2,3]},"span":{"start":1611,"end":1640},"value":"劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形","norm":null,"pilot":[]}]],"extend":[["订立次数",{"key":"renew","part":1,"start":3,"stop":17,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2,3]},"span":{"start":1595,"end":1609},"value":"连续订立二次固定期限劳动合同","norm":null,"pilot":[]},{"key":"extend","part":1,"start":11,"stop":29,"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":10,"suffix":0,"path":[1,1]},"span":{"start":1505,"end":1523},"value":"协商延长劳动合同期限累计达到一年以上","norm":null,"pilot":[]}],["期限届满",{"key":"renew","part":1,"start":49,"stop":56,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":14,"suffix":0,"path":[2,3]},"span":{"start":1641,"end":1648},"value":"续订劳动合同的","norm":null,"pilot":[]},{"key":"extend","part":1,"start":30,"stop":36,"source":{"corpus":"labor_dispute_interp2","sha256":"4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540","article":10,"suffix":0,"path":[1,1]},"span":{"start":1524,"end":1530},"value":"延长期限届满","norm":null,"pilot":[]}]],"basis":[["计算期间",{"key":"pay","part":0,"start":62,"stop":66,"source":{"corpus":"labor_contract_law_impl","sha256":"fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0","article":20,"suffix":0,"path":[1]},"span":{"start":2974,"end":2978},"value":"上一个月","norm":null,"pilot":[]},{"key":"avg","part":0,"start":24,"stop":28,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":47,"suffix":0,"path":[3]},"span":{"start":6297,"end":6301},"value":"十二个月","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":47,"articleSuffix":0},"path":"3","idx":2},"rule":0,"field":"amt","value":"十二个月","normVersion":"2013-07-01"},"pilot":[{"extraction":0,"fields":[{"field":"when","index":null,"value":"劳动合同解除或者终止前十二个月"},{"field":"what","index":null,"value":"界定第四十七条所称月工资为劳动者在劳动合同解除或者终止前十二个月的平均工资"}]}]}],["工资口径",{"key":"pay","part":0,"start":67,"stop":71,"source":{"corpus":"labor_contract_law_impl","sha256":"fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0","article":20,"suffix":0,"path":[1]},"span":{"start":2979,"end":2983},"value":"工资标准","norm":null,"pilot":[]},{"key":"avg","part":0,"start":29,"stop":33,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":47,"suffix":0,"path":[3]},"span":{"start":6302,"end":6306},"value":"平均工资","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":47,"articleSuffix":0},"path":"3","idx":2},"rule":0,"field":"what","value":"是指劳动者在劳动合同解除或者终止前十二个月的平均工资","normVersion":"2013-07-01"},"pilot":[{"extraction":0,"fields":[{"field":"what","index":null,"value":"界定第四十七条所称月工资为劳动者在劳动合同解除或者终止前十二个月的平均工资"}]}]}]],"proof":[["给付类型",{"key":"dismiss","part":0,"start":37,"stop":49,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1]},"span":{"start":4612,"end":4624},"value":"额外支付劳动者一个月工资","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":40,"articleSuffix":0},"path":"1","idx":0},"rule":0,"field":"cond","value":"提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资","normVersion":"2013-07-01","index":1},"pilot":[{"extraction":0,"fields":[{"field":"when","index":null,"value":"提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后"}]}]},{"key":"comp","part":0,"start":21,"stop":31,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":46,"suffix":0,"path":[1]},"span":{"start":5821,"end":5831},"value":"向劳动者支付经济补偿","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":46,"articleSuffix":0},"path":"1","idx":0},"rule":0,"field":"what","value":"向劳动者支付经济补偿","normVersion":"2013-07-01"},"pilot":[]}],["触发条件",{"key":"dismiss","part":0,"start":18,"stop":35,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":40,"suffix":0,"path":[1]},"span":{"start":4593,"end":4610},"value":"提前三十日以书面形式通知劳动者本人","norm":{"loc":{"sec":{"lawId":"cn_06_018","articleNo":40,"articleSuffix":0},"path":"1","idx":0},"rule":0,"field":"cond","value":"提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资","normVersion":"2013-07-01","index":1},"pilot":[{"extraction":0,"fields":[{"field":"when","index":null,"value":"提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后"}]}]},{"key":"comp","part":1,"start":7,"stop":23,"source":{"corpus":"labor_contract_law","sha256":"cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428","article":46,"suffix":0,"path":[1,3]},"span":{"start":5917,"end":5933},"value":"依照本法第四十条规定解除劳动合同","norm":null,"pilot":[]}]]},"questions":"feacd99fb8c31a7b644bec01affb6c0fcad265106d0e85009ebd4dbeaeac6abe","material_sha256":"aedb2b930b64d00ef78f6e78934b25febb0d9a3aad4e0c44c6f7608f219ffa09"};
+const standalone=document.documentElement.hasAttribute("data-review-standalone");
+const base="https://github.com/lean-cn-law/lean-cn-law/blob/"+bundle.base+"/";
+const q97="896a74238945",q14="54190c21107c",q20="bd47a752954c";
+const repo97=base+"CnLaw/Findings/NationalAudit/Social.lean#L230-L259";
+const labor=base+"CnLaw/Semantics/Social/LaborContract/Basic.lean";
+const escape=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const link=(url,caption)=>'<a target="_blank" rel="noopener noreferrer" href="'+escape(url)+'">'+escape(caption)+' ↗</a>';
+const month=n=>Math.floor((n-1)/12)+" 年 "+((n-1)%12+1)+" 月";
+const amount=cents=>Math.trunc(cents/100).toLocaleString("zh-CN")+(cents%100?"."+String(cents%100).padStart(2,"0"):"")+" 元";
+const cut=2008*12+1, starts=[cut-13,cut-12,cut-11];
+const answers={
+ year:["可以计入","不能计入"],double:["可以起算","不能直接起算"],consent:["需要同意","无需同意"],
+ extend:["可算两次","不算两次"],basis:["可直接采用","不能直接采用"],proof:["足以认定","不足以认定"]
+};
+const proofs={
+  year:["第 97 条的过渡算例","模型按月比较时间。2007 年 1 月入职，满一年落在施行月。是否承认此前用工、月内哪一天达到条件，都需要另核。",repo97],
+  double:["第 82 条的模型窗口","模型从入职月的次月计到满一年之前的一个月。该区间仅是模型设定，不能据此推断给付责任。",repo97],
+  consent:["历史解释对照","两种历史读法使用同一组事实，只有是否要求单位同意这一前提不同。",labor+"#L475-L516"],
+  extend:["协商延长的适用前提","模型把日期、解释是否适用、延长期限是否届满分别处理。缺少必要事实时保留待核。",labor+"#L664-L706"],
+  basis:["工资算例","按分计算，上月 800,000 分，前 11 个月每月 1,600,000 分。按整数分取商的 12 个月平均值为 1,533,333 分。仅比较两个数字。",labor+"#L451-L464"],
+  proof:["给付事由","算例只比较计算基数。合同、通知方式、支付项目和实际裁判均需另查。",labor+"#L451-L464"]
+};
+const cases=[
+ {id:"year",parent:q97,short:"满一年从何时算",article:"《劳动合同法》第 97 条",edition:"2007 年原法",roles:["补签期限","满一年节点"],
+ title:"施行前的用工时间，能计入“满一年”吗？",
+ fact:"劳动者于 2007 年 1 月入职，至 2008 年 6 月仍在原单位工作，双方一直没签书面合同。原法于 2008 年 1 月 1 日施行。",
+ ask:"这段时间是否应当计入？写下决定你判断的依据或条件。",tok:["一处规定补签从哪天算，另一处规定工作满一年从哪天算。补签规则会改变后者吗？","一个月与一年分别衡量补签期限和用工时长。","两处都写了未签书面合同。再看前后文，各自还要求满足什么时间条件？"],
+ refs:["old97","old14","old98","old82"],lack:"具体入职日、当时适用的过渡依据和可核对的相似裁判。",table:"只改变入职月份",cols:["入职月","满一年","与施行月相比"],rows:starts.map((h,i)=>[month(h),month(h+12),["早一个月","同月","晚一个月"][i]]),hot:1,remark:"按月演算。满一年与法律施行在同一个月，具体日期仍需核对。"},
+ {id:"double",parent:q97,short:"二倍工资的起点",article:"《劳动合同法》第 97 条",edition:"2007 年原法",roles:["补签要求","二倍工资"],
+ title:"二倍工资能从补签期限届满后直接起算吗？",
+ fact:"劳动者于 2005 年 1 月入职，至 2008 年 6 月仍在岗，未签书面合同。本题只核对二倍工资的起点。",
+ ask:"若主张重新起算，需要什么依据？也可以说明为什么沿用原起点。",tok:["把补签期限的起点换进二倍工资的计算，会改变哪些月份落在区间内？","一处限定签约期限，另一处同时出现下限和上限。","两处都涉及未签合同。再核对施行前是否已建立劳动关系，以及未签合同持续了多久。"],
+ refs:["old82","old97","old98","old14"],lack:"实际用工日、补签事实、同时期过渡规则及相关裁判。",table:"对照两种假设",cols:["假设起点","次月","满一年"],rows:[[month(24061),month(24062),month(24073)],[month(cut),month(cut+1),month(cut+12)]],remark:"第二行是假设改用施行月的结果。两行均未认定给付责任。"},
+ {id:"consent",parent:q14,short:"续订是否要双方同意",article:"《劳动合同法》第 14 条",edition:"历史解释对照",roles:["第二款款首","第（三）项"],
+ title:"历史争议中，“续订”是否要求单位也同意？",
+ fact:"双方连续订立两次固定期限劳动合同。劳动者要求续订无固定期限合同，单位拒绝。假设没有题列排除情形。",
+ ask:"两种旧解读中，哪一处文字影响你对单位意愿的判断？",tok:["前一处明写劳动者的意愿，后一处使用“续订劳动合同的”。请对照两处表述。","要区分劳动者另有选择和劳动者存在排除情形。"],
+ refs:["renew","exc39","exc40","impl11","continue","date"],lack:"具体续订日期、当时适用的司法口径及典型案例全文。",table:"固定劳动者的请求",cols:["情形","劳动者要求续订","单位同意"],rows:[["甲","是","是"],["乙","是","否"]],remark:"这里核对两种历史解释的前提。具体争议还需核实当时适用的规则。"},
+ {id:"extend",parent:q14,short:"延长一年算几次",article:"《劳动合同法》第 14 条",edition:"续订次数",roles:["固定期限合同","协商延长"],
+ title:"协商延长一年，能算连续订立两次吗？",
+ fact:"双方签过一份固定期限劳动合同，后来协商延长了 12 个月。现已到期。假设本案适用劳动争议司法解释（二）。",
+ ask:"哪些事实决定这段延长能否计入订立次数？",tok:["对照法律中的次数要求与司法解释列出的延长情形。","请区分约定延长与延长期限已届满两个时点。"],
+ refs:["extend","renew","date","continue"],lack:"实际延长协议、延长起止日及本案适用司法解释的依据。",table:"只改变是否届满",cols:["情形","累计延长","延长期限"],rows:[["甲","12 个月","尚未届满"],["乙","12 个月","已届满"]],hot:1,remark:"只复核订立次数。续订请求还需要核对其他条件。"},
+ {id:"basis",parent:q20,short:"代通知金的计算基数",article:"《劳动合同法实施条例》第 20 条",edition:"工资口径",roles:["代通知金","经济补偿"],
+ title:"代通知金能直接按前 12 个月平均工资算吗？",
+ fact:"假设单位依第 40 条解除合同并选择额外支付一个月工资。劳动者上月工资为 8,000 元，此前 11 个月每月为 16,000 元。",
+ ask:"你会采用哪种工资口径？请说明适用条件。",tok:["两处的参照期间不同，先核实争议的是哪一笔给付。","上月工资标准和平均工资的组成项目也需要分别核对。"],
+ refs:["pay","avg","gross","dismiss","comp","cap"],lack:"工资清单、应得工资项目、当地标准和解除通知。",table:"同一组工资记录",cols:["上月","此前 11 个月","12 个月均值"],rows:[[amount(800000),"每月 "+amount(1600000),"约 "+amount(Number((800000n+11n*1600000n)/12n))]],remark:"这里只比较工资基数，未核定个人实际应得金额。"},
+ {id:"proof",parent:q20,short:"两笔给付是否被混用",article:"《劳动合同法实施条例》第 20 条",edition:"实务核实",roles:["解除方式","经济补偿"],
+ title:"只凭两笔金额不同，能认定工资基数用错了吗？",
+ fact:"材料只给出上月工资和前 12 个月工资均值，没有提供解除通知、支付明细或裁判文书。请先判断能否据此认定实务错配。",
+ ask:"哪一份材料能说明实际支付的项目及所用标准？",tok:["两处对应的给付名称不同。要核实实务用错，需把实际付款与具体请求对应。","要分别核实体现在通知中的解除方式及补偿请求的事由。"],
+ refs:["dismiss","comp","pay","avg","gross"],lack:"可公开核对的裁判、具体请求、工资证据与支付明细。",table:"材料能说明什么",cols:["材料","现有信息","还要查什么"],rows:[["示例工资","两个数值","各项工资构成"],["解除材料","未附","通知及付款项目"],["裁判文书","未附","实际认定和理由"]],remark:"没有随题提供的材料，不能据此认定其不存在。"}
+];
+const groupNames=["第 97 条　过渡用工","第 14 条　合同续订","第 20 条　解除给付"];
+const label={when:"时间",cond:"条件",exc:"例外",amt:"数额或期间",what:"行为或内容",who:"主体",kind:"规范类型"};
+const outcomes={yes:"原文支持",no:"原文不支持",depends:"取决于条件",unknown:"材料不足"};
+const fieldNames={duty:"义务",penalty:"责任",effect:"法律效果",definition:"定义",permission:"许可"};
+const verdicts={note:"复核意见",need:"需补材料",hold:"暂不判断"};
+const tasks=Object.fromEntries(cases.map(c=>[c.id,c]));
+function empty(){return {entries:[],draft:"",mode:"note",choice:null,simulated:null,anchor:null,editing:false,pair:0,ref:0,seen:false,shown:false,usedAI:false,notes:{},pending:{}}}
+const all=Object.fromEntries(cases.map(c=>[c.id,empty()]));
+let active="year",changed=false,folded=false,menu=false;
+const task=()=>tasks[active],record=()=>all[active];
+const pairs=()=>bundle.pairs[active],index=()=>cases.indexOf(task());
+const currentPair=()=>pairs()[record().pair];
+const getEvidence=key=>bundle.evidence[key];
+const sourceLink=(ev,text)=>link(ev.url,text||"查看原文");
+const traceLabel=t=>t.norm?("上游 Norm · "+label[t.norm.field]+(t.value===t.norm.value?"":"片段")):"语料原文 · 预览定位";
+const stamp=()=>new Date().toISOString();
+const marked=value=>'<mark'+(value.length<=10?' class="unit"':'')+'>'+escape(value)+'</mark>';
+const ruleVersion="preview-disputes/1";
+const buttons=()=>[...$("tree").querySelectorAll("[data-task]")];
+function rowLabel(t){return getEvidence(t.key).title+"「"+t.value+"」"}
+function quoted(pair){return pair.slice(1).map(rowLabel).join(" / ")}
+function scroll(el){if(standalone) el.scrollIntoView({block:"start",behavior:"instant"})}
+function feedback(message,error=false){
+  $("notice").setAttribute("role",error?"alert":"status");
+  $("notice").textContent=message;
+}
+function persist(){
+  if(!standalone && window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:null,privateContent:{version:ruleVersion,active,aspect:record().pair}}).catch(()=>{});
+}
+function layout(){
+  const narrow=root.clientWidth<=960,opened=narrow?menu:!folded;
+  $("layout").classList.toggle("showtree",narrow&&menu);
+  $("layout").classList.toggle("noleft",!narrow&&folded);
+  $("treeToggle").setAttribute("aria-expanded",String(opened));
+}
+function makeTree(){
+  let html="";
+  [q97,q14,q20].forEach((pid,i)=>{
+    if(i===0||i===2)html+='<div class="taskgroup"><h3>'+(i===0?"劳动合同法":"劳动合同法实施条例")+'</h3>';
+    html+='<details class="group" open><summary>'+groupNames[i]+'</summary><div class="branch">'+cases.filter(t=>t.parent===pid).map(t=>'<button data-task="'+t.id+'"><span>'+t.short+'</span><span class="mark"></span></button>').join("")+'</div></details>';
+    if(i===1||i===2)html+="</div>";
+  });
+  $("tree").innerHTML=html;
+  for(const el of buttons())el.onclick=()=>go(el.dataset.task);
+}
+function indicators(){
+  let count=0;
+  for(const el of buttons()){
+    const id=el.dataset.task,r=all[id],last=r.entries.at(-1),marker=el.querySelector(".mark");
+    el.setAttribute("aria-current",String(id===active));
+    if(id===active)el.closest("details").open=true;
+    const draft=r.choice||r.draft.trim()||r.mode!=="note"||r.anchor!=null;
+    const word=last?verdicts[last.mode]:draft?"草稿":"待写";
+    el.setAttribute("aria-label",tasks[id].short+"，"+word);
+    marker.textContent=last?(last.mode==="need"?"补":last.mode==="hold"?"缓":r.simulated===r.entries.length-1?"✓":"存"):draft?"·":"";
+    marker.className="mark"+(!last&&!draft?" empty":"");
+    if(last)count++;
+  }
+  $("progress").textContent="已记录 "+count+" / "+cases.length;
+  $("meter").style.width=count/cases.length*100+"%";
+  $("export").disabled=!count;
+  receipt();
+}
+function renderQuote(side,t,pos){
+  const ev=getEvidence(t.key),text=ev.quote[t.part],isLead=side===1,part=record().pair;
+  const labelText=task().roles[side-1];
+  let out="",j=0;
+  const tokens=pairs().map((p,i)=>({...p[side],i,aspect:p[0]})).filter(x=>x.key===t.key&&x.part===t.part).sort((a,b)=>a.start-b.start);
+  for(const token of tokens){
+    if(token.start<j||text.slice(token.start,token.stop)!==token.value)throw Error("无法对应原文");
+    const selected=token.i===part;
+    out+=escape(text.slice(j,token.start))+'<a href="#'+(selected?"trace":"aspect-"+token.i)+'" data-spot="'+token.i+'" aria-label="'+(selected?"查看要件来源":"对照"+token.aspect)+' · '+escape(token.value)+'" class="'+(selected?"here":"")+'">'+(selected?marked(token.value):escape(token.value))+'</a>';
+    j=token.stop;
+  }
+  const short=t.key==="comp"&&!t.part?"第46条款首":ev.title;
+  const role=t.key==="renew"?(t.part?"第（三）项":"款首"):labelText;
+  return '<div class="source-pair hue'+pos+'"><span class="key">'+(isLead?"A":"B")+'</span><div><div class="split origin"><div><strong>'+short+'</strong>　'+role+'</div>'+sourceLink(ev,"出处")+'</div><p class="qtext">'+out+escape(text.slice(j))+'</p></div></div>';
+}
+function fieldPath(f){return f.field+(Number.isInteger(f.index)?"["+f.index+"]":"")}
+function traceLine(t,i){
+  const ev=getEvidence(t.key),n=t.norm;
+  const heading=(i?"B":"A")+"　"+ev.title+" · "+traceLabel(t);
+  let detail=ev.edition+"。";
+  if(n){
+    const rule=ev.item.rules[n.rule];
+    detail+=" 上游"+(fieldNames[rule.kind]||"规范")+"字段 "+fieldPath(n)+" 为「"+escape(n.value)+"」。";
+    if(n.field==="cond"&&rule.cond.length>1)detail+=" 另列条件为「"+escape(rule.cond.filter((_,k)=>k!==n.index).join("」「"))+"」。";
+    if(t.key.startsWith("old"))detail+=" 全国库关联的是 2013 年施行版。已逐字比对本处 2007 年原法引文。";
+    detail+=" "+link(ev.normurl,"查规范记录");
+  }else detail+=" 此处按款项原文截取，未标为自动抽取。";
+  return '<div><b>'+heading+'</b><br>'+detail+' '+sourceLink(ev,"查语料")+'</div>';
+}
+function focusPair(i){
+  const r=record(),c=task();
+  if(!pairs()[i]) return;
+  r.pair=i;
+  const [,a,b]=currentPair();
+  $("pair").innerHTML='<div class="split pairbar"><h2>原文对照</h2><div class="segment" role="group" aria-label="对照要件">'+pairs().map((p,n)=>'<button id="aspect-'+n+'" data-aspect="'+n+'" aria-pressed="'+(i===n)+'">'+p[0]+'</button>').join("")+'</div></div>'+
+    '<div id="fragments">'+renderQuote(1,a,0)+renderQuote(2,b,1)+'</div>'+
+    '<div class="meaning"><div aria-live="polite">'+escape(c.tok[i])+'</div><div class="split" style="margin-top:5px"><button id="trace-button" aria-expanded="false" aria-controls="trace">查看要件来源</button><button id="cite">＋ 引用这组原文</button></div><div id="trace" hidden>'+[a,b].map(traceLine).join("")+'</div></div>';
+  for(const b of $("pair").querySelectorAll("button[data-aspect],a[data-spot]")){
+    b.onclick=event=>{event.preventDefault();const n=Number(b.dataset.aspect??b.dataset.spot),byKey=b.matches(":focus-visible");
+      if(n===r.pair&&b.hasAttribute("data-spot")){$("trace-button").click();return}
+      const path=b.closest(".hue0")?".hue0 ":b.closest(".hue1")?".hue1 ":"";
+      const wasOpen=!$("trace").hidden;
+      focusPair(n);persist();
+      if(wasOpen)$("trace-button").click();
+      if(byKey)$("pair").querySelector(path?path+'[data-spot="'+n+'"]':'[data-aspect="'+n+'"]').focus({preventScroll:true});
+    };
+  }
+  $("trace-button").onclick=()=>{const p=$("trace");p.hidden=!p.hidden;$("trace-button").setAttribute("aria-expanded",String(!p.hidden));$("trace-button").textContent=p.hidden?"查看要件来源":"收起要件来源"};
+  $("cite").onclick=()=>{
+    if(!r.editing&&r.entries.length)beginRevision();
+    r.anchor=r.pair; showAnchor();indicators(); feedback("已附上两处原文，保存时一并记录。");scroll($("editor"));$("note").focus({preventScroll:true});
+  };
+  if($("pilot")&&r.shown)drawPilot();
+}
+function drawRef(i){
+  record().ref=i;
+  const c=task(),ev=getEvidence(c.refs[i]);
+  $("source-name").textContent=c.edition;
+  $("citations").innerHTML=c.refs.map((k,n)=>'<button data-ref="'+n+'" aria-pressed="'+(n===i)+'">'+getEvidence(k).title+'</button>').join("");
+  for(const b of $("citations").querySelectorAll("button"))b.onclick=()=>{let n=Number(b.dataset.ref);drawRef(n);$("citations").children[n].focus({preventScroll:true})};
+  $("quote").innerHTML='<p class="why">'+ev.why+'</p><blockquote>'+ev.quote.map(s=>'<p>'+escape(s)+'</p>').join("")+'</blockquote><div class="refs small">'+escape(ev.edition)+" "+sourceLink(ev,"核对原文")+(ev.origin?" "+link(ev.origin,"官方来源"):"")+'</div>';
+}
+function readQuestion(){
+  const c=task(),r=record(),p=proofs[active];
+  $("law").textContent=c.article;
+  $("number").textContent=(index()+1)+" / "+cases.length;
+  $("prev").disabled=index()===0;
+  $("next").disabled=index()===cases.length-1;
+  $("issue-title").innerHTML='<h1>'+c.title+'</h1><p class="lead"><span class="fact-label">模拟情形</span>'+c.fact+'</p>';
+  focusPair(r.pair);
+  $("example").innerHTML='<div class="split"><h2>'+c.table+'</h2><span class="small">'+(c.parent===q97?"按月对照":"条件对照")+'</span></div><table aria-label="'+c.table+'"><thead><tr>'+c.cols.map(k=>'<th scope="col">'+k+'</th>').join("")+'</tr></thead><tbody>'+c.rows.map((row,i)=>'<tr class="'+(c.hot===i?"base-row":"")+'">'+row.map(k=>'<td>'+k+'</td>').join("")+'</tr>').join("")+'</tbody></table><div class="rule">'+c.remark+'</div>';
+  drawRef(r.ref);
+  $("fact-title").textContent="对照算例　"+c.table;
+  $("law-title").textContent="关联条文　"+c.refs.map(key=>getEvidence(key).title).slice(0,3).join("、")+(c.refs.length>3?" 等":"");
+  $("boundary").innerHTML='<details><summary>证明范围与证据缺口<span>还有材料待核</span></summary><div class="expand"><div><b>已核到哪一步</b><p>'+escape(p[1])+'</p>'+link(p[2],"查看对应证明")+'</div><div><b>尚缺哪些材料</b><p>'+c.lack+'</p></div><p class="small">未附的材料仍待查证。原文标记用来定位需要比较的条件，不能单独证明规范冲突。</p></div></details>';
+}
+function showAnchor(){
+  const s=record(),bar=$("evidence-pick");
+  if(!bar)return;
+  bar.hidden=s.anchor===null;
+  if(bar.hidden)return;
+  const pair=pairs()[s.anchor];
+  bar.innerHTML='<div class="split"><strong>已引用 · '+pair[0]+'</strong><button class="thinlink" id="remove-quote" aria-label="移除引用">移除</button></div><div class="small-stack">'+pair.slice(1).map((t,i)=>'<div class="hue'+i+'">'+getEvidence(t.key).title+'　<span class="marked-excerpt">'+escape(t.value)+'</span></div>').join("")+'</div>';
+  $("remove-quote").onclick=()=>{s.anchor=null;showAnchor();indicators();$("note").focus()};
+}
+function formatEntry(entry,i){
+  return '<div class="split"><b>'+(i?"修订 "+i:"初判")+'</b><span class="small">'+answerName(entry)+'</span></div>'+
+    (entry.text?'<div class="memo">'+escape(entry.text)+'</div>':"")+
+    (entry.anchor===null?"":'<p class="small">引用　'+escape(quoted(pairs()[entry.anchor]))+'</p>')+
+    '<p class="small">'+escape(entry.exposure)+'</p>';
+}
+function exposure(){
+  const related=cases.filter(x=>x.parent===task().parent);
+  if(related.some(x=>all[x.id].usedAI))return "已取用 AI 备料";
+  if(related.some(x=>all[x.id].seen))return "已看过原题意见";
+  return "作答前未在此页查看原题意见";
+}
+let detailed=false;
+function applyReading(){
+  $("quick").setAttribute("aria-pressed",String(!detailed));
+  $("full").setAttribute("aria-pressed",String(detailed));
+  $("reading-caption").textContent=detailed?"展开算例、条文和证明范围":"按需展开材料";
+  $("facts").open=$("laws").open=$("boundary").querySelector("details").open=detailed;
+  root.classList.toggle("in-depth",detailed);
+}
+function setHandoff(show){
+  $("handoff").hidden=!show;
+  $("connection").setAttribute("aria-expanded",String(show));
+  if(show&&standalone)window.scrollTo(0,0);
+}
+function initHarness(){
+  $("connection").onclick=()=>setHandoff($("handoff").hidden);
+  $("close-handoff").onclick=()=>setHandoff(false);
+  $("quick").onclick=()=>{detailed=false;applyReading()};
+  $("full").onclick=()=>{detailed=true;applyReading()};
+  $("scenario").onchange=()=>{
+    receipt();feedback("");$("done").hidden=true;
+    root.classList.toggle("disconnected",$("scenario").value!=="ok");
+  };
+}
+function receipt(){
+  const saved=Object.values(all).filter(r=>r.entries.length);
+  const complete=saved.filter(r=>r.simulated===r.entries.length-1).length;
+  $("receipt").textContent="已模拟 "+complete+" 题 · 仅在本页 "+(saved.length-complete)+" 题";
+}
+function choicesFor(c){return {yes:answers[c.id][0],no:answers[c.id][1],depends:"视条件而定",unknown:"材料不足"}}
+function answerName(entry){
+  return entry.mode==="need"?"需补材料":entry.mode==="hold"?"暂不判断":(choicesFor(task())[entry.choice]||"文字意见");
+}
+function beginRevision(){
+  const r=record(),v=r.entries.at(-1);
+  if(!v)return;
+  r.draft=v.text;r.mode=v.mode;r.choice=v.choice;r.anchor=v.anchor;r.editing=true;
+  renderPanel();
+}
+function resetEntry(r){r.draft="";r.mode="note";r.choice=null;r.anchor=null;r.editing=false}
+function save(){
+  const r=record(),value=r.draft.trim();
+  if(r.mode==="need"&&!value){feedback("请写明还需要哪项材料。",true);$("note").focus();return false}
+  if(r.mode==="note"&&!r.choice&&!value){feedback("请选择判断，或写下你的意见。",true);return false}
+  const last=r.entries.at(-1);
+  if(last&&value===last.text&&r.mode===last.mode&&r.choice===last.choice&&r.anchor===last.anchor){feedback("修订内容未变。",true);return false}
+  r.entries.push({mode:r.mode,choice:r.choice,text:value,anchor:r.anchor,exposure:exposure(),at:stamp()});
+  resetEntry(r);changed=true;renderPanel();indicators();
+  feedback(last?"已保留初判和本次修订。":"判断已留在本页。可以查看 AI 对照。");
+  return true;
+}
+function commit(){
+  const r=record(),id=active;
+  if((r.editing||!r.entries.length)&&!save())return;
+  if(r.simulated===r.entries.length-1)return;
+  const problem=$("scenario").value;
+  if(problem!=="ok"){
+    const why=problem==="denied"?"模拟失败，当前账号没有 review-data 写权限。":"模拟失败，题包已更新，需按新材料复核。";
+    feedback(why+" 意见已保留在本页，可导出。",true);
+    $("notice").insertAdjacentHTML("beforeend",'<button class="thinlink" id="fix">切换模拟情形</button>');
+    $("fix").onclick=()=>{setHandoff(true);$("scenario").focus()};
+    return;
+  }
+  const v=r.entries.at(-1),summary=answerName(v);
+  r.simulated=r.entries.length-1;changed=true;
+  const next=cases.slice(index()+1).concat(cases.slice(0,index())).find(c=>!all[c.id].entries.length);
+  if(next)go(next.id);
+  else{renderPanel();indicators()}
+  $("done").hidden=false;
+  $("done").innerHTML='<span>已模拟提交 · '+tasks[id].short+' · '+summary+'。未写入 Git。</span><button class="thinlink" id="return-to">回看这题</button>';
+  $("return-to").onclick=()=>go(id);
+}
+function renderPanel(){
+  const c=task(),r=record(),n=r.entries.length,last=r.entries.at(-1);
+  const edit=r.editing||!n,ready=n&&r.simulated===n-1;
+  const options=choicesFor(c);
+  const next=cases.some(x=>x.id!==active&&!all[x.id].entries.length);
+  const action='<button class="block solid" id="commit">模拟提交'+(next?" 并下一题":"")+'</button>';
+  $("stage").textContent=edit?(n?"修订中":exposure().startsWith("作答前")?"初判":"已看资料"):ready?"已模拟":"本页暂存";
+  $("jump").textContent=edit?"批注":"记录";
+  feedback("");
+  $("panel").innerHTML=edit?
+    '<div id="evidence-pick" hidden></div><label id="note-label" for="note">补充理由</label><textarea id="note" rows="3" maxlength="1600"></textarea>'+
+    '<details class="optional" '+(r.choice?'open':'')+'><summary>补充判断（选填）</summary>'+
+    '<div class="picks" role="group" aria-label="对当前争点的判断">'+Object.entries(options).map(([k,v])=>'<button data-choice="'+k+'" aria-pressed="false"><span class="radio"></span>'+v+'</button>').join("")+'</div>'+
+    '</details>'+
+    '<div class="flagset"><button data-mode="need" aria-pressed="false">要求补证</button><button data-mode="hold" aria-pressed="false">暂不判断</button></div>'+
+    action+'<div class="row btns"><button id="save">'+(n?"保存修订":"暂存意见")+'</button>'+
+    (n?'<button id="cancel">取消修订</button>':'<button id="skip">跳过此题　›</button>')+'</div>':
+    '<div class="saved">'+formatEntry(last,n-1)+'</div>'+
+    '<div class="row actions"><button class="outline" id="revise">修订意见</button><button id="history" aria-expanded="false">记录 · '+n+'</button></div>'+
+    '<div id="versions" hidden>'+r.entries.map((v,i)=>'<div class="prev-note">'+formatEntry(v,i)+'</div>').join("")+'</div>'+
+    (ready?'<button class="solid block" id="continue">下一争点　›</button>':action);
+  if(edit){
+    const note=$("note");note.value=r.draft;
+    note.oninput=()=>{r.draft=note.value;indicators();feedback("")};
+    const update=()=>{
+      for(const b of $("panel").querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(r.mode===b.dataset.mode));
+      for(const b of $("panel").querySelectorAll("[data-choice]"))b.setAttribute("aria-pressed",String(r.choice===b.dataset.choice));
+      $("note-label").textContent={note:"随文批注",need:"请说明需要补充的材料",hold:"暂不判断的原因（选填）"}[r.mode];
+      note.placeholder={note:r.choice==="unknown"?"可说明证据缺口。要退回补证，请点「要求补证」。":"写下你的看法、疑问或需要核实的事实…",need:c.lack,hold:"稍后可回来继续。"}[r.mode];
+      $("save").textContent=n?"保存修订":r.mode==="need"?"暂存补证要求":r.mode==="hold"?"暂存待定":"暂存意见";
+      indicators();
+    };
+    for(const b of $("panel").querySelectorAll("[data-choice]"))b.onclick=()=>{
+      r.mode="note";r.choice=r.choice===b.dataset.choice?null:b.dataset.choice;update();feedback("");
+    };
+    for(const b of $("panel").querySelectorAll("[data-mode]"))b.onclick=()=>{
+      r.mode=r.mode===b.dataset.mode?"note":b.dataset.mode;r.choice=null;update();feedback("");
+      if(r.mode==="need")note.focus();
+    };
+    showAnchor();update();
+    $("save").onclick=save;
+    if(n)$("cancel").onclick=()=>{resetEntry(r);renderPanel();indicators()};
+    else $("skip").onclick=()=>go(cases[(index()+1)%cases.length].id);
+  }else{
+    $("revise").onclick=()=>{beginRevision();$("note").focus()};
+    if($("continue"))$("continue").onclick=()=>go(cases[(index()+1)%cases.length].id);
+    $("history").onclick=()=>{const v=$("versions");v.hidden=!v.hidden;$("history").setAttribute("aria-expanded",String(!v.hidden))};
+  }
+  if($("commit"))$("commit").onclick=commit;
+  $("help").innerHTML='<div class="divider">'+(n?
+     '<button id="show-opinions" class="outline block" aria-expanded="'+r.shown+'">'+(r.shown?"收起 AI 对照":"查看 AI 对照与历史异议")+'</button>':
+     '<div class="small">想先对照 AI 意见？暂存意见后查看。</div>')+
+    '<button id="brief" class="block e-btn" aria-expanded="false">给我的 AI 准备上下文</button><div class="smart-box" id="brief-box" hidden></div></div>';
+  if(n)$("show-opinions").onclick=()=>{
+    r.shown=!r.shown;r.seen=true;drawOpinions();
+    $("show-opinions").textContent=r.shown?"收起 AI 对照":"查看 AI 对照与历史异议";
+    $("show-opinions").setAttribute("aria-expanded",String(r.shown));
+    if(r.shown)scroll($("opinions"));
+  };
+  $("brief").onclick=()=>{openBrief();if(!n)$("stage").textContent="已取用材料"};
+  $("hint").textContent="仅在本页演示，关闭前请导出记录。";
+  drawOpinions();
+}
+
+function drawPilot(){
+  const pair=currentPair(),host=$("pilot");
+  const entries=pair.slice(1).flatMap((t,i)=>t.pilot.map(hit=>{
+    const ev=getEvidence(t.key),m=ev.extractions[hit.extraction],row=m.accepted.rule;
+    const f=hit.fields[0];
+    const highlight=s=>escape(s).replace(escape(t.value),()=>marked(t.value));
+    const compare=f?(f.field===t.norm.field?"同一字段":"归入不同字段"):"未逐字匹配";
+    return '<div class="hue'+i+'"><p><b>'+ev.title+'　'+pair[0]+' · '+compare+'</b></p>'+
+      '<p>全国库　'+label[t.norm.field]+'（'+fieldPath(t.norm)+'）　'+highlight(t.norm.value)+'</p>'+
+      '<p>AI 试抽　'+(f?label[f.field]+'（'+fieldPath(f)+'）　'+highlight(f.value):"这一短语未在抽取字段中逐字出现，需读完整记录。")+'</p>'+
+      '<p class="small">'+escape(row.model)+' · '+escape(row.prompt)+' · '+row.as_of+'　'+link(m.url,"抽取原始记录")+'</p>'+
+      (t.key.startsWith("old")?'<p class="small">两份结构化记录来自修正版。本题按 2007 年原法核对，所引文字相同。</p>':"")+'</div>';
+  }));
+  host.innerHTML=entries.length?'<h2>这处要件，AI 怎么拆？</h2>'+entries.join("")+'<p class="small">仅比较字段归类，语义仍待复核。切换上方高亮可换一处对照。</p>':"";
+}
+function detailsFor(m){
+  const fields=[["premises","前提"],["arguments","论据"],["counterexamples","反例"],["objections","异议"],["open_questions","待核问题"]];
+  const body=fields.flatMap(([k,name])=>(m[k]||[]).map(v=>'<p><b>'+name+'　</b>'+escape(v)+'</p>')).join("");
+  return (body?'<div class="facts">'+body+'</div>':"")+'<div class="small">'+escape(m.sources.join("、"))+'</div>';
+}
+function drawOpinions(){
+  const c=task(),r=record(),parent=bundle.parents[c.parent];
+  const host=$("opinions");host.hidden=!(r.entries.length&&r.shown);host.innerHTML="";
+  if(host.hidden)return;
+  host.innerHTML='<div class="pilot" id="pilot"></div><h2>原题的模拟初审</h2><p class="alert">原题　'+escape(parent.claim)+'</p><p class="small">这些意见来自拆分前的整题，不能当作当前争点的投票。</p>'+
+    parent.models.map((m,i)=>'<div class="opinion"><div class="split"><h3>'+escape(m.model)+'　<span class="hair">'+escape(m.role)+'</span></h3><span class="tag">'+escape(outcomes[m.assessment]||m.assessment)+'</span></div>'+
+      '<p>'+escape(m.reason)+'</p>'+detailsFor(m)+
+      '<details '+(r.pending[i]!==undefined?"open":"")+'><summary>批注此意见'+(r.notes[i]?" · 已保存":"")+'</summary>'+
+      '<textarea aria-label="批注'+escape(m.model)+'" rows="2" maxlength="1600"></textarea><div class="row"><button class="outline help">保存批注</button><span class="small" role="status"></span></div></details></div>').join("")+
+      '<details><summary>原题说明与历史异议</summary><div class="expand"><p>'+escape(parent.notes)+'</p>'+(parent.objection?'<p>原始异议（未在本页核准）</p><p>'+escape(parent.objection)+'</p>':"")+
+      link("https://github.com/lean-cn-law/lean-cn-law/issues/"+parent.issue,"上游讨论")+'</div></details>';
+  drawPilot();
+  host.querySelectorAll(".opinion").forEach((el,i)=>{
+    const ta=el.querySelector("textarea"),button=el.querySelector("button"),status=el.querySelector("[role=status]");
+    ta.value=r.pending[i]??r.notes[i]?.reason??"";
+    ta.oninput=()=>{r.pending[i]=ta.value;status.textContent=""};
+    button.onclick=()=>{
+      if(!ta.value.trim()){status.textContent="请填写批注";return}
+      const {participant,role,model,model_snapshot,prompt_version}=parent.models[i];
+      r.notes[i]={target:{kind:"participant",participant,role,model,model_snapshot,prompt_version},reason:ta.value.trim(),at:stamp()};
+      delete r.pending[i];status.textContent="已单独保存";el.querySelector("summary").textContent="批注此意见 · 已保存";changed=true;
+    };
+  });
+}
+function publicBrief(){
+  const c=task();
+  return ["请只协助核实以下争点。列明两处表述各自适用的事实前提，找出只改变一个事实的对照例。区分原文、推论与尚缺材料。没有来源的说法请标明待核，不代替复核者下结论。",
+    c.title,c.fact,...pairs().map(pair=>pair[0]+"　"+quoted(pair)),c.cols.join(" / "),...c.rows.map(row=>row.join(" / ")),
+    ...c.refs.map(key=>{const e=getEvidence(key);return [e.edition,e.title,...e.quote,e.url].join(" ")}),
+    proofs[active][1],proofs[active][2],"待核　"+c.lack,"原题编号 "+c.parent+" · 争点 "+active,
+    "演示材料，仅供本机核对，不得发布。",
+    "batch "+bundle.batch.id+" · round "+bundle.batch.round+" · key "+bundle.parents[c.parent].question.key,
+    "edition "+bundle.parents[c.parent].question.edition,"upstream "+bundle.base,"pr_commit "+bundle.commit,
+    "questions_sha256 "+bundle.questions,"replay_sha256 "+bundle.batch.replay_sha256,"material_sha256 "+bundle.material_sha256].join(String.fromCharCode(10,10));
+}
+function openBrief(){
+  const r=record(),box=$("brief-box");box.hidden=!box.hidden;
+  $("brief").setAttribute("aria-expanded",String(!box.hidden));
+  if(box.hidden)return;
+  r.usedAI=true;
+  box.innerHTML='<p class="small">仅含公开题材和本题对照，不含你的意见。可复制到自己的 AI 工具。</p><textarea aria-label="公开备料" rows="7" readonly></textarea><button class="outline block help" id="copy-brief">复制公开材料</button>';
+  const area=box.querySelector("textarea");area.value=publicBrief();
+  $("copy-brief").onclick=async()=>{try{await navigator.clipboard.writeText(area.value);feedback("已复制公开材料。")}catch{area.focus();area.select();feedback("已选中全文，请手动复制。")}};
+}
+function go(id,fromHistory=false){
+  if(!Object.hasOwn(tasks,id))return;
+  active=id;menu=false;$("done").hidden=true;layout();readQuestion();applyReading();renderPanel();indicators();
+  if(standalone&&!fromHistory){
+    const v=new URLSearchParams({batch:bundle.batch.id,q:task().parent,v:bundle.batch.replay_sha256,point:active});
+    try{history.replaceState(null,"","#"+v.toString())}catch{}
+    window.scrollTo(0,0);
+  }
+  if(!fromHistory)persist();
+}
+function fromURL(){
+  if(!standalone)return "year";
+  const v=new URLSearchParams(location.hash.slice(1));
+  if(v.get("batch")&&v.get("batch")!==bundle.batch.id||v.get("v")&&v.get("v")!==bundle.batch.replay_sha256)return "year";
+  const match=cases.find(t=>t.id===v.get("point")&&t.parent===v.get("q"));
+  return (match||cases.find(t=>t.parent===v.get("q"))||cases[0]).id;
+}
+function hasDraft(){return Object.values(all).some(r=>r.choice||r.draft.trim()||r.mode!=="note"||r.anchor!==null||Object.values(r.pending).some(t=>t.trim()))}
+function exportNotes(){
+  const records=cases.filter(c=>all[c.id].entries.length).map(c=>{
+    const v=all[c.id],parent=bundle.parents[c.parent];
+    return {batch:bundle.batch,question:parent.question,simulated_revision:v.simulated,point:{id:c.id,prompt:c.title,facts:c.fact,ask:c.ask,choices:choicesFor(c),comparisons:bundle.pairs[c.id]},
+      evidence:c.refs.map(key=>{const ev=getEvidence(key);return {key,url:ev.url,anchors:ev.positions,item:ev.item,norm_url:ev.normurl,extractions:ev.extractions}}),
+      judgments:v.entries.map((entry,i)=>({...entry,revision:i,cited:entry.anchor===null?null:bundle.pairs[c.id][entry.anchor]})),
+      parent_model_notes:Object.values(v.notes),saw_parent_annotations:v.seen};
+  });
+  const doc={schema:ruleVersion,demo:bundle.batch.demo,handoff:{kind:"local-harness-preview",branch:"review-data",simulated:true},upstream:bundle.base,pr_commit:bundle.commit,questions_sha256:bundle.questions,material_sha256:bundle.material_sha256,records};
+  const text=JSON.stringify(doc,null,2);
+  if(!standalone){
+    $("notice").innerHTML='<label for="json-copy">争点记录 · 可复制保存</label><textarea readonly id="json-copy"></textarea>';
+    $("json-copy").value=text;$("json-copy").focus();$("json-copy").select();return;
+  }
+  const link=document.createElement("a"),uri=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  link.href=uri;link.download="harness-review-preview.json";link.click();setTimeout(()=>URL.revokeObjectURL(uri),2000);changed=false;
+  feedback("已导出 "+records.length+" 个争点的记录。"+(hasDraft()?"有未保存的草稿，未导出。":""));
+}
+$("export").onclick=exportNotes;
+$("treeToggle").onclick=()=>{if(root.clientWidth<=960){menu=!menu;if(standalone)window.scrollTo(0,0)}else folded=!folded;layout()};
+$("closeTree").onclick=()=>{menu=false;layout();$("treeToggle").focus()};
+$("jump").onclick=()=>{scroll($("editor"));if($("note"))$("note").focus();else $("revise")?.focus()};
+$("prev").onclick=()=>{if(index()>0)go(cases[index()-1].id)};
+$("next").onclick=()=>{if(index()+1<cases.length)go(cases[index()+1].id)};
+function restoreUI(value){
+  const w=value?.privateContent;
+  if(w?.version!==ruleVersion||!Object.hasOwn(tasks,w.active)||document.activeElement?.tagName==="TEXTAREA"||changed||hasDraft())return;
+  if(w.active===active&&w.aspect===record().pair)return;
+  if(Number.isInteger(w.aspect)&&bundle.pairs[w.active][w.aspect]) all[w.active].pair=w.aspect;
+  go(w.active,true);
+}
+initHarness();makeTree();go(fromURL(),true);
+if(standalone){
+  window.addEventListener("hashchange",()=>go(fromURL(),true));
+  window.addEventListener("beforeunload",e=>{if(changed||hasDraft()){e.preventDefault();e.returnValue=""}});
+}else{
+  restoreUI(window.openai?.widgetState);
+  window.addEventListener("openai:set_globals",e=>restoreUI(e.detail?.globals?.widgetState));
+}
+new ResizeObserver(layout).observe(root);
+})();
+</script>
+</div>
+
+</body></html>
