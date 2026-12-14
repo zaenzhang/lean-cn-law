@@ -1,9 +1,8 @@
 name: National Z3 replay
 
 on:
-  schedule:
-    - cron: '17 3 * * 1'
-  workflow_dispatch:
+  push:
+    branches: [test/replay-2059-env-6364875a]
 
 permissions:
   contents: read
@@ -31,6 +30,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Isolated negative control
+        shell: bash
+        run: |
+          rm -- scripts/search-requirements.txt
       - name: Install pinned solver
         id: dependencies
         timeout-minutes: 5
