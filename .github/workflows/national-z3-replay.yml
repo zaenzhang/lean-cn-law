@@ -1,9 +1,8 @@
 name: National Z3 replay
 
 on:
-  schedule:
-    - cron: '17 3 * * 1'
-  workflow_dispatch:
+  push:
+    branches: [test/replay-2059-value-6364875a]
 
 permissions:
   contents: read
@@ -39,6 +38,29 @@ jobs:
           python -m pip install -r scripts/search-requirements.txt 2>&1 |
             tee "$RUNNER_TEMP/national-z3-replay/dependencies.log"
 
+      - name: Isolated negative control
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('results/national_300_z3/z3_findings.json')
+          payload=json.loads(p.read_bytes())
+          records=payload['findings']
+          f=next(r for r in records if r['id']=='5ae7d687730c')
+          w=json.loads(f['z3_witness'])
+          assert w['base_x_fen']==100
+          w['base_x_fen']=101
+          f['z3_witness']=json.dumps(w,ensure_ascii=False,sort_keys=True)
+          import sys
+          sys.path.insert(0,'scripts')
+          import national_z3_sweep as z
+          dist,n=z._finding_statistics(records)
+          payload['summary'].update(dist,total_findings=len(records),z3_only_missed_by_dual_llm=n)
+          for file,text in [(p,z.render_json_text(payload)),(z.OUT_CSV,z.render_csv_text(records)),(z.OUT_REPORT,z.render_report_md(payload))]:
+           file.write_bytes(text.encode())
+          print('Injected count',len(records),'x',w['base_x_fen'])
+          PY
       - name: Fetch pinned mirror and its history
         id: mirror
         timeout-minutes: 10
