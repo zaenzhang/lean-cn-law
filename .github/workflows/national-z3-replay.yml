@@ -1,9 +1,8 @@
 name: National Z3 replay
 
 on:
-  schedule:
-    - cron: '17 3 * * 1'
-  workflow_dispatch:
+  push:
+    branches: [test/replay-2059-empty-6364875a]
 
 permissions:
   contents: read
@@ -39,6 +38,10 @@ jobs:
           python -m pip install -r scripts/search-requirements.txt 2>&1 |
             tee "$RUNNER_TEMP/national-z3-replay/dependencies.log"
 
+      - name: Isolated negative control
+        shell: bash
+        run: |
+          : > reports/national_300_semantic_audit/survived_candidates.jsonl
       - name: Fetch pinned mirror and its history
         id: mirror
         timeout-minutes: 10
