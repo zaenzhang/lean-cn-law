@@ -1,9 +1,8 @@
 name: National Z3 replay
 
 on:
-  schedule:
-    - cron: '17 3 * * 1'
-  workflow_dispatch:
+  push:
+    branches: [test/replay-2059-control-6364875a]
 
 permissions:
   contents: read
