@@ -1,0 +1,26 @@
+name: R02 public material replay 97
+on:
+  push:
+    branches: [test/r02-replay-97]
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'zaenzhang/lean-cn-law'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch fixed public sources without checking out historical code
+        run: |
+          git init --bare "$RUNNER_TEMP/public.git"
+          git -C "$RUNNER_TEMP/public.git" fetch --no-tags --depth=2 https://github.com/lean-cn-law/lean-cn-law.git 3c7ceb62ab78f73d95ffc3ee9ab1d4d8dc4e5080 dbd8067789bc256815ee0cc6a978b8291a6a6ddd
+          bash .github/r02/run.sh "$RUNNER_TEMP/public.git"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: r02-material-97
+          path: replay97/
+          if-no-files-found: error
+          retention-days: 7
