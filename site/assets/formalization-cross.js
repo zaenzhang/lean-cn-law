@@ -25,15 +25,20 @@
   const reminder = () => t("请选择一个对象进行复核。","Select an object to review.");
   right.textContent = reminder();
   let last = null;
+  const selectedKey = () => {
+    const id = center.confirmedQuestion?.();
+    return id && Object.hasOwn(index, id) ? String(index[id]) : null;
+  };
+  host.canReview = () => last !== null && last === selectedKey() &&
+    last === byId("provision").value && center.contains(host) && !host.hidden;
   function update() {
-    const id = new URLSearchParams(location.hash.slice(1)).get("q");
-    const next = index[id];
-    const key = next === undefined ? null : String(next);
+    const key = selectedKey();
     const quote = Array.from(center.children).find(n => n.tagName === "BLOCKQUOTE");
     if (key !== null && quote && !host.contains(quote)) quote.replaceWith(host);
     else if (key !== null && !center.contains(host) && byId("cr-title")) byId("cr-title").after(host);
     if (!host.isConnected) document.body.append(host);
-    host.hidden = key === null;
+    host.hidden = right.hidden = host.inert = right.inert = key === null;
+    byId("cr-open-editor").disabled = key === null;
     if (key !== null && key !== last && byId("provision").options.length) {
       last = key;
       right.textContent=reminder();

@@ -72,6 +72,16 @@ def render_zhang(root, data, en):
     html, count = CROSS_DATA.subn(lambda m: m[1] + safe(catalogue) + m[3], original, count=1)
     if count != 1:
         raise ValueError("Zhang portable bundle no longer exposes the pinned cross-data slot")
+    # Only the pinned router can authorize the current draft. Recheck the
+    # canonical hash synchronously, including before hashchange is delivered.
+    route = "  function route() {"
+    if html.count(route) != 1:
+        raise ValueError("Expected one Zhang workspace router")
+    html = html.replace(route, """  byID("cr-content").confirmedQuestion = () =>
+    current && location.hash === shareHash(current.batch, current.question)
+      ? current.question.id : null;
+
+""" + route, 1)
     if en:
         html = html.replace('<html lang="zh-CN">', '<html lang="en">', 1)
     # Share the pinned statistics stylesheet, including its responsive rules.

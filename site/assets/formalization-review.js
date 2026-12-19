@@ -10,10 +10,14 @@
     if (parent) parent.append(out);
     return out;
   };
+  const allowed = node => {
+    const mount = $("formalization-review");
+    return !$("formalization-editor") || (node.isConnected && mount?.canReview?.());
+  };
   const button = (label, parent, click) => {
     const out = el("button", label, parent);
     out.type = "button";
-    out.addEventListener("click", click);
+    out.addEventListener("click", event => { if (allowed(out)) click(event); });
     return out;
   };
   const blob = "https://github.com/lean-cn-law/lean-cn-law/blob/";
@@ -32,7 +36,7 @@
   };
   if (headerReview) {
     headerReview.querySelector("span").textContent = t("我的复核", "My review");
-    headerReview.onclick = () => selectedReview?.();
+    headerReview.onclick = () => { if (allowed(headerReview)) selectedReview?.(); };
     $("cr-editor").setAttribute("aria-label", t("我的复核", "My review"));
   }
   function fields(parent) {
@@ -347,6 +351,7 @@
       renderHistory();
       controls.addEventListener("submit", e => {
         e.preventDefault();
+        if (!allowed(controls)) return;
         const choice=choices.querySelector("input:checked")?.value;
         const issue=tags.querySelector("input:checked")?.value;
         const refs=sources.value.split(/\n/).map(x=>x.trim()).filter(Boolean);
@@ -547,7 +552,9 @@
         const selectCard = reviewEditor(group, selection, card, reading,showDistribution);
         if (selectCard && pressed) selectCard();
         card.addEventListener("toggle", event => {
-          if (event.target !== card || !card.open) return;
+          // Opening a card queues toggle. Navigation may replace its model first.
+          if (event.target !== card || !card.open || !models.contains(card) ||
+              group !== data.groups[Number(select.value)] || !allowed(card)) return;
           if (selectCard) selectCard();
           else {
             resetReview();
